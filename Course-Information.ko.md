@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-11-24
+> **최종 수정일:** 2026-12-08
 
 ## 목차
 
@@ -127,30 +127,6 @@
 | 14주차 | 12/2, 12/3 | 프로젝트로 실력 다지기 (교재 7장) | Global_Reg_20251202<br>Global_TSA_20251202 |
 | 15주차 | 12/9, 12/10 | 특수 토픽 | Agresti_LogisticRegression |
 | 16주차 | 12/16, 12/17 | 기말고사 | 기말고사 |
-
-- 계획된 주제는 강의계획서의 주별 학습 내용을 따르며, 괄호 안은 그 주에 다루는 교재의 장입니다. 강의계획서는 1\~7주차의 핵심역량을 창의력과 글로벌 소통, 9\~15주차의 핵심역량을 전문성과 미래안목으로 두었고, 1\~15주차의 활동을 모두 강의와 실습으로 계획했습니다.
-- 1차 과제는 4주차(9/23)에, 2차 과제는 10주차에 안내했습니다. 두 과제의 내용과 채점 기준은 [3절](#3-평가)에 있고, 2차 과제의 안내문, 해설, 코드는 [`Coursework` 색인](Coursework/README.ko.md)에 있습니다.
-- 7주차에는 데이터 불러오기 실습에 쓰는 데이터 파일(`data_ex.csv`, `data_ex-1.txt`, `data_ex-2.txt`, `data_ex_col.txt`)과 *Introduction to Scientific Programming and Simulation Using R*의 3장을 함께 배포했습니다. 데이터 파일은 `Coursework/Lab04_Data-Import-and-Export/data/`에 있습니다.
-- 강의자료와 강의 노트의 대응은 다음과 같습니다. `Global_Chap1`~`Global_Chap6`의 장 번호는 교재의 장 번호와 같습니다.
-  - `Global_Chap1_20250902`: [Ch01](Lecture-Notes/Ch01_Introduction/Concepts_Lecture.ko.md)
-  - `Global_Chap2_20250909`: [Ch02](Lecture-Notes/Ch02_Data-Structures/Concepts_Lecture.ko.md)
-  - `Global_Chap3_20250916`: [Ch03](Lecture-Notes/Ch03_Functions-and-Control-Flow/Concepts_Lecture.ko.md)
-  - `Global_Chap4_20251014`: [Ch04](Lecture-Notes/Ch04_Data-Import-and-Export/Concepts_Lecture.ko.md)
-  - `Global_Chap5_20251028`: [Ch05](Lecture-Notes/Ch05_Data-Wrangling-with-dplyr/Concepts_Lecture.ko.md)
-  - `Global_Chap6_20251111`: [Ch06](Lecture-Notes/Ch06_Data-Visualization-with-ggplot2/Concepts_Lecture.ko.md)
-  - 2차 과제(*Modern Data Visualization with R* 5~8장): [Ch09](Lecture-Notes/Ch09_Advanced-Visualization/Concepts_Lecture.ko.md)
-  - `Global_Reg_20251202`: [Ch10](Lecture-Notes/Ch10_Regression-Analysis/Concepts_Lecture.ko.md)
-  - `Global_Chap6_Supplementary_20251111`, `Global_TSA_20251202`: [Ch11](Lecture-Notes/Ch11_Time-Series-Analysis/Concepts_Lecture.ko.md)
-  - `Agresti_LogisticRegression`: [Ch12](Lecture-Notes/Ch12_Logistic-Regression/Concepts_Lecture.ko.md)
-  - `Global_Fact_20250903`, `Global_법정에 선 수학자_20251105`, `Global_법정에 선 수학자_20251112`(지정 도서 *팩트풀니스*와 *법정에 선 수학*을 발췌한 자료): [Ch13](Lecture-Notes/Ch13_Statistical-Thinking-and-Probability-Fallacies/Concepts_Lecture.ko.md)
-  - `Global_Chap3,4_시험범위만-편집`: 중간고사 범위에 맞춰 `Global_Chap3`과 `Global_Chap4`를 편집한 자료이며, 내용은 Ch03과 Ch04에 있습니다.
-- `Ch09`\~`Ch13`은 교재 밖의 강의자료와 과제 자료로 가르친 주제의 교재 밖 강의 단원입니다. 번호는 교재의 장 번호와 겹치지 않도록 교재의 마지막 장인 8장 다음부터 이어지며, 교재 7장과 8장에 대응하는 강의 노트는 없습니다.
-- `Ch14`는 수업에서 다루지 않은 통계적 추론의 기초를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다. 계획된 주제였지만 수업에서 진행하지 않은 교재 7장 07-4절의 가설 검정과 분산 분석도 이 단원에서 다룹니다.
-- `Coursework`의 실습 코드 번호는 그 실습이 다룬 단원의 장 번호를 따르며, `Lab05`는 5장과 6장의 실습 코드입니다.
-- 다음 자료는 학문 내용을 담은 강의자료가 아니어서 강의 노트를 만들지 않았습니다.
-  - `Global_Intro_20250902`: 강의계획서와 R 관련 도서, 웹사이트를 소개하는 과목 소개 자료
-  - `Recommend book_Students_global`: 추천 도서 소개 자료 ([6절](#6-참고-자료))
-  - `Announce_20251125`: 통계 학습용 동영상 강의 공지
 
 ---
 
