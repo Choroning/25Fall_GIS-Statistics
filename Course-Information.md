@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-24
+> **Last Updated:** 2026-12-08
 
 ## Table of Contents
 
@@ -127,30 +127,6 @@
 | W14 | 12/2, 12/3 | Building Skills Through Projects (textbook Ch 7) | Global_Reg_20251202<br>Global_TSA_20251202 |
 | W15 | 12/9, 12/10 | Special topics | Agresti_LogisticRegression |
 | W16 | 12/16, 12/17 | Final exam | Final exam |
-
-- The planned topics follow the weekly plan in the syllabus, and the parentheses give the textbook chapter covered that week. The syllabus set the core competencies of weeks 1-7 as creativity and global communication and those of weeks 9-15 as expertise and foresight, and planned lectures and lab exercises as the activities of all of weeks 1-15.
-- Report 1 was announced in week 4 (9/23), and Report 2 in week 10. The contents and grading criteria of both reports are in [Section 3](#3-assessment), and the handout, explanations, and code of Report 2 are in the [`Coursework` index](Coursework/README.md).
-- Week 7 distributed the data files for the data import exercises (`data_ex.csv`, `data_ex-1.txt`, `data_ex-2.txt`, `data_ex_col.txt`) together with Chapter 3 of *Introduction to Scientific Programming and Simulation Using R*. The data files are in `Coursework/Lab04_Data-Import-and-Export/data/`.
-- The lecture decks map to the lecture notes as follows. The chapter numbers of `Global_Chap1`-`Global_Chap6` match the textbook chapters.
-  - `Global_Chap1_20250902`: [Ch01](Lecture-Notes/Ch01_Introduction/Concepts_Lecture.md)
-  - `Global_Chap2_20250909`: [Ch02](Lecture-Notes/Ch02_Data-Structures/Concepts_Lecture.md)
-  - `Global_Chap3_20250916`: [Ch03](Lecture-Notes/Ch03_Functions-and-Control-Flow/Concepts_Lecture.md)
-  - `Global_Chap4_20251014`: [Ch04](Lecture-Notes/Ch04_Data-Import-and-Export/Concepts_Lecture.md)
-  - `Global_Chap5_20251028`: [Ch05](Lecture-Notes/Ch05_Data-Wrangling-with-dplyr/Concepts_Lecture.md)
-  - `Global_Chap6_20251111`: [Ch06](Lecture-Notes/Ch06_Data-Visualization-with-ggplot2/Concepts_Lecture.md)
-  - Report 2 (Chapters 5-8 of *Modern Data Visualization with R*): [Ch09](Lecture-Notes/Ch09_Advanced-Visualization/Concepts_Lecture.md)
-  - `Global_Reg_20251202`: [Ch10](Lecture-Notes/Ch10_Regression-Analysis/Concepts_Lecture.md)
-  - `Global_Chap6_Supplementary_20251111`, `Global_TSA_20251202`: [Ch11](Lecture-Notes/Ch11_Time-Series-Analysis/Concepts_Lecture.md)
-  - `Agresti_LogisticRegression`: [Ch12](Lecture-Notes/Ch12_Logistic-Regression/Concepts_Lecture.md)
-  - `Global_Fact_20250903`, `Global_법정에 선 수학자_20251105`, `Global_법정에 선 수학자_20251112` (excerpts from the designated books *Factfulness* and *Math on Trial*): [Ch13](Lecture-Notes/Ch13_Statistical-Thinking-and-Probability-Fallacies/Concepts_Lecture.md)
-  - `Global_Chap3,4_시험범위만-편집`: an edited version of `Global_Chap3` and `Global_Chap4` limited to the midterm exam range, whose content is in Ch03 and Ch04.
-- `Ch09`-`Ch13` are lecture units beyond the textbook on topics taught with lecture slides and assignment materials outside the textbook. Their numbers continue after Chapter 8, the last chapter of the textbook, so that they do not overlap with the textbook chapter numbers, and no lecture notes correspond to Chapters 7 and 8 of the textbook.
-- `Ch14` is a supplementary unit on the foundations of statistical inference, which the course did not cover, so it does not correspond to any week of the progress table above. The hypothesis testing and analysis of variance of Section 07-4 of the textbook, which were planned but not taught in class, are also covered in this unit.
-- The lab code numbers in `Coursework` follow the chapter numbers of the units that the labs cover, and `Lab05` is the lab code for Chapters 5 and 6.
-- The following decks do not carry subject content, so no lecture notes were made for them.
-  - `Global_Intro_20250902`: a course introduction presenting the syllabus and R books and websites
-  - `Recommend book_Students_global`: a presentation of recommended books ([Section 6](#6-references))
-  - `Announce_20251125`: an announcement of video lectures for learning statistics
 
 ---
 
