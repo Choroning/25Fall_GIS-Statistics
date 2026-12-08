@@ -20,8 +20,7 @@
 ## 1. Instructor and Research Lab
 
 - **Instructor:** Prof. Heeyoung Kim
-- **Office:** Room 321, Public Policy Building
-- **Office Hours:** By appointment arranged in advance by e-mail.
+- **Office Hours:** By appointment arranged in advance by e-mail, in the instructor's office, Room 321, Public Policy Building.
 
 ---
 
@@ -29,23 +28,15 @@
 
 ## 2. Schedule and Class Format
 
-- **Organized by:** Institute for General Education, Sejong (department listed in the syllabus: Big Data Science)
-- **Type:** Core liberal arts
-- **Credits (Hours):** 3 (3)
+- **Course Description:** R is a highly suitable and effective tool for statistical analysis, graphing, and statistical programming. The course is for students new to statistics and, alongside step-by-step R exercises, has them clean, process, and summarize data and draw graphs, and, if time allows, graph time series data and spatial data.
+- **Course Type:** Core liberal arts
+- **Department:** Institute for General Education, Sejong (department listed in the syllabus: Big Data Science)
 - **Intended For:** Preferably second-year students and above
-- **Class Times:** Tuesday periods 1-2, Wednesday period 3
-- **Classrooms:** Nongshim International Building, Room 208 (Computer Lab 2) (Tue) and Public Policy Building, Room 220 (Wed)
-- **Class Format:** Lectures, lab exercises, and Q&A.
-  - Lectures and Q&A: Lectures center on the designated textbook, and active questions from students are welcome.
-  - Lab exercises: Designed so that students practice R step by step from the basics and become able to clean, process, and analyze data and draw graphs.
-- **Analysis Tool:** Statistics is the discipline of deriving information from data, so the course uses R, an open-source software program and a representative tool for data analysis.
-- **Designated Books:** Excerpts from the three designated books in [Section 6](#6-references) are read together in class.
-- **Attendance:** Attendance is checked (the course is not exempt from attendance checks).
-- **Exam Proctoring:** Exams are not held without proctoring.
-- **Course Description:** R is a highly suitable and effective tool for statistical analysis, graphing, and statistical programming. The course is for students new to statistics and, alongside slow, step-by-step R exercises, has them actually summarize data and draw graphs.
-- **Learning Goals:** This is the age of data, in which large amounts of data in many forms are generated and stored in many fields. The course uses R, an open-source programming language, to process and interpret such data. For students new to R and to data analysis, it teaches how to clean and process data and draw graphs, and, if time allows, how to graph time series data and spatial data.
-- **Core Competencies:** The course is very closely related to foresight, expertise, creativity, and global communication, and it cultivates these four competencies.
 - **Prerequisites:** There is no recommended prerequisite course or enrollment requirement.
+- **Credits:** 3 credits (3 hours per week)
+- **Class Times:** Tuesday periods 1-2, Wednesday period 3
+- **Classroom:** Nongshim International Building, Room 208 (Computer Lab 2) (Tue) and Public Policy Building, Room 220 (Wed)
+- **Class Format:** Lectures, lab exercises, and Q&A. Lectures center on the designated textbook, and active questions from students are welcome; the lab exercises are designed so that students practice R, an open-source software program, step by step from the basics and become able to clean, process, and analyze data and draw graphs. Excerpts from the three designated books in [Section 6](#6-references) are read together in class.
 
 ---
 
@@ -60,25 +51,11 @@
 | Final Exam | 40% |
 | Participation | 15% |
 
-- Two assignments are given in total, both as reports.
-- The midterm and final exams consist mostly of multiple-choice and short-answer questions, with no long essay questions. They include multiple-choice and short-answer questions on the R programs covered in the textbook.
-- Exams are held in person, and a missed exam cannot be replaced.
-- **Report 1:** A report summarizing an interesting paper or report (preferably published in 2015 or later) found through the Korea University Library (library.korea.ac.kr). How to search for papers was explained in class on 9/23 (Tue).
-  - In at least 4 pages, students write (1) a summary of the data, the statistical analysis methods, and the results of the analysis, and (2) their own opinion (impressions) of the paper and additional research beyond the chosen paper. The opinion and additional research must take at least 1 page.
-  - The font size is 11. Figures may be copied as they are, but capturing the body text and inserting it as an image is penalized.
-  - Papers that contain only multiple linear regression, analysis of variance, or frequency analysis are not allowed. Multiple regression is excluded because it is too easy, and other kinds of regression analysis may be used.
-  - The deliverables are the report in PDF format and the referenced paper as a PDF file.
-- **Report 2:** A report in which students choose at least 5 figures from each of Chapter 5 Bivariate Graphs, Chapter 6 Multivariate Graphs, Chapter 7 Maps, and Chapter 8 Time-dependent graphs of R. Kabacoff's *Modern Data Visualization with R* ([Section 6](#6-references)), at least 20 in total, type or copy and run the R code, and check the figures in the plot pane.
-  - Students capture the code so that the colors of the R console pane are visible, and capture the figures in the plot pane.
-  - After careful editing in hwp or Word so that the table of contents and each section can be told apart, the report is converted to PDF as one file per student.
-  - Students could ask the instructor about program errors by e-mail. E-mails received before 18:00 on weekdays were answered on the same day where possible, and e-mails received on weekends and holidays were answered during the week.
-- **Assignment Grading Criteria:** The following deductions applied to both reports.
-  - A missing submission is -10 points.
-  - A file not in PDF format is -0.5 points, and each part that is hard for the grader to tell apart is -0.5 points.
-  - A report that is impossible to grade because the text is too small or the editing is odd is -2 points, and copying and pasting without summarizing and without minimal editing is -1 point.
-  - Copying generative AI output as is costs -3 points, copying someone else's report -10 points, and resubmitting a past assignment as is -10 points.
-- **Report 1 Length and Content Deductions:** Falling short of the 4-page minimum is -3 points, not submitting the referenced paper -1 point, and a paper without data -1 point. A partly insufficient explanation of the data summary, statistical methods, and results is -1 point, and an overall very insufficient one -3 points. An opinion of half a page or less is -1 point, and no additional research beyond the paper -1 point. A paper that contains only multiple linear regression, analysis of variance, or frequency analysis, or a paper without the designated analyses, is -3 points each.
-- **Report 2 Format and Content Deductions:** An odd chapter format is -1 point. Falling short of 5 figures in any of Chapters 5-8 is -0.5 points per missing figure, and a missing capture of either the R console pane or the plot pane is -0.5 points (up to 5 points).
+- **Assignments:** Two report assignments were given. Report 1 summarizes the data and statistical analysis of a paper or report found through the Korea University Library and adds the student's own opinion and additional research; Report 2 chooses at least 20 figures from Chapters 5-8 of R. Kabacoff's *Modern Data Visualization with R*, runs them in R, and organizes the results, and its explanation is in the [`Coursework` index](Coursework/README.md).
+- **Midterm Exam:** Held in person in week 8. It consists mostly of multiple-choice and short-answer questions, with no long essay questions, and includes questions on the R programs covered in the textbook. A missed exam cannot be replaced.
+- **Midterm Exam Scope:** from the beginning through the direct data entry part of the `Global_Chap4_20251014` deck, where `Global_Chap3_20250916` and `Global_Chap4_20251014` count only for the parts kept in `Global_Chap3,4_시험범위만-편집`, that is, Chapters 1-3, Section 1 of [Chapter 4](Lecture-Notes/Ch04_Data-Import-and-Export/Concepts_Lecture.md), and Section 1 of [Chapter 13](Lecture-Notes/Ch13_Statistical-Thinking-and-Probability-Fallacies/Concepts_Lecture.md).
+- **Final Exam:** Held in person in week 16, with the same question format and the same rule for missed exams as the midterm.
+- **Final Exam Scope:** from the `Global_Chap5_20251028` deck through the `Agresti_LogisticRegression` deck, that is, Chapters 5-6, Chapters 10-12, and Sections 2-5 of [Chapter 13](Lecture-Notes/Ch13_Statistical-Thinking-and-Probability-Fallacies/Concepts_Lecture.md).
 
 ---
 
@@ -86,22 +63,14 @@
 
 ## 4. Course Policies
 
-- Submitting an assignment on scrap paper or torn-out notebook pages is penalized.
-- Copying someone else's assignment or report gives both students 0 points, and resubmitting someone's past assignment as is also gives 0 points.
-- Reports must be edited carefully so that the grader can tell each requirement apart, or points may be deducted.
-- **Attendance:** Two late arrivals count as one absence, and arriving after half of the class time has passed counts as an absence.
-- Missing one third or more of all classes results in an F.
-- Unavoidable excused absences (death of an immediate family member, own hospitalization, reserve forces training) must be reported in advance.
-- Other excused absences (menstrual leave, illness without hospitalization) and absences for department events are accepted only once.
-- Individual classroom behavior such as sleeping, phone use, or leaving during class is prohibited.
-- No exceptions are made, to keep assessment fair.
-- **Academic Integrity:** Students have the following general duties in every part of completing the curriculum, including attending lectures, preparing and submitting assignments, and taking exams.
-  1. Participate actively in all learning with a sincere, honest mind and a passionate attitude, in line with the purpose of the university and its educational philosophy.
-  2. Be aware of their position as educated persons receiving higher education, and devote themselves to creative scholarly inquiry based on moral sensitivity.
-  3. Faithfully keep the promises made to faculty or fellow students in connection with educational activities.
-  4. Respect the dignity of faculty and fellow students and observe basic courtesy.
-- Credits found to have been obtained through dishonest acts such as plagiarized assignments, reuse of assignments from other courses, or cheating on exams, or by other improper means, are revoked even after they have been granted, and disciplinary action such as reprimand, suspension, expulsion, or dismissal may follow, taking the circumstances of the act into account.
-- The university runs a plagiarism detection system (SafeAssign on Blackboard) to raise awareness of academic integrity and foster creativity, and students must check in advance whether an assignment counts as plagiarism before submitting it.
+- **Attendance:** Attendance is checked; two late arrivals count as one absence, and arriving after half of the class time has passed counts as an absence. Missing one third or more of all classes results in an F.
+  - Unavoidable excused absences (death of an immediate family member, own hospitalization, reserve forces training) must be reported in advance.
+  - Other excused absences (menstrual leave, illness without hospitalization) and absences for department events are accepted only once.
+  - No exceptions are made, to keep assessment fair.
+- **Questions:** Students could ask the instructor about program errors in the assignments by e-mail. E-mails received before 18:00 on weekdays were answered on the same day where possible, and e-mails received on weekends and holidays were answered during the week.
+- **Use of Generative AI:** Copying generative AI output as is in an assignment is penalized.
+- **Plagiarism and Cheating:** Copying someone else's assignment or report gives both students 0 points, and resubmitting someone's past assignment as is also gives 0 points.
+- **Classroom Conduct:** Individual classroom behavior such as sleeping, phone use, or leaving during class is prohibited.
 
 ---
 
@@ -143,12 +112,10 @@
 | Lecture Slides | Slides by textbook chapter and topic slides (regression analysis, time series analysis, logistic regression) provided by the instructor |
 | Supplementary Material | O. Jones, R. Maillardet, and A. Robinson, *Introduction to Scientific Programming and Simulation Using R*, 2nd ed. Boca Raton, FL, USA: CRC Press, 2014. Chapter 3 was distributed in week 7. |
 | Assignment Material | R. Kabacoff, *Modern Data Visualization with R*. Boca Raton, FL, USA: CRC Press, 2024. [Online]. Available: https://rkabacoff.github.io/datavis/ |
-| Reference | H. Wickham and G. Grolemund, *R for Data Science*. Sebastopol, CA, USA: O'Reilly Media, 2017. [Online]. Available: https://r4ds.had.co.nz/ |
-| Reference | R. H. Shumway and D. S. Stoffer, *Time Series Analysis and Its Applications: With R Examples*, 4th ed. Cham, Switzerland: Springer, 2017. |
-| Reference | R. Krispin, *Hands-On Time Series Analysis with R*. Birmingham, U.K.: Packt Publishing, 2019. |
+| Reference | H. Wickham and G. Grolemund, *R for Data Science*. Sebastopol, CA, USA: O'Reilly Media, 2017. [Online]. Available: https://r4ds.had.co.nz/ The lecture slides drew on Chapter 3 (Data visualisation) and Chapter 5 (Data transformation). |
+| Reference | R. H. Shumway and D. S. Stoffer, *Time Series Analysis and Its Applications: With R Examples*, 4th ed. Cham, Switzerland: Springer, 2017. With the book by Krispin, the basis of the time series slides (`Global_Chap6_Supplementary_20251111`, `Global_TSA_20251202`). |
+| Reference | R. Krispin, *Hands-On Time Series Analysis with R*. Birmingham, U.K.: Packt Publishing, 2019. A basis of the time series slides. |
 | Reference | G. James, D. Witten, T. Hastie, and R. Tibshirani, *An Introduction to Statistical Learning: With Applications in R*, 2nd ed. New York, NY, USA: Springer, 2021. [Online]. Available: https://www.statlearning.com/ |
 | Reference | R. J. Hyndman and G. Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed. Melbourne, Australia: OTexts, 2021. [Online]. Available: https://otexts.com/fpp3/ |
-
-- The lecture slides drew on Chapter 3 (Data visualisation) and Chapter 5 (Data transformation) of *R for Data Science*. The time series slides (`Global_Chap6_Supplementary_20251111`, `Global_TSA_20251202`) were built on the books by Shumway and Stoffer and by Krispin.
-- The course introduction in week 1 presented R books (*모두를 위한 R 데이터 분석 입문*, *R과 빅데이터 이해*, *R로 배우는 데이터 과학*, *Do it! 쉽게 배우는 R 데이터 분석*) and the website of the second edition of *R for Data Science* (https://r4ds.hadley.nz/).
-- The recommended-books presentation in week 12 presented the following books by area: for linear models, J. J. Faraway's *Linear Models with R*, 3rd ed., and *Extending the Linear Model with R*, 2nd ed.; for time series analysis, the book by Shumway and Stoffer and R. J. Hyndman and G. Athanasopoulos's *Forecasting: Principles and Practice*, 3rd ed.; and for statistical learning, G. James, D. Witten, T. Hastie, and R. Tibshirani's *An Introduction to Statistical Learning: With Applications in R*, 2nd ed.
+| Reference | J. J. Faraway, *Linear Models with R*, 3rd ed. Boca Raton, FL, USA: CRC Press, 2025. |
+| Reference | J. J. Faraway, *Extending the Linear Model with R: Generalized Linear, Mixed Effects and Nonparametric Regression Models*, 2nd ed. Boca Raton, FL, USA: CRC Press, 2016. |
