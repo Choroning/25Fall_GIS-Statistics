@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-16
 >
 > Forecasting: Principles and Practice, Hyndman and Athanasopoulos, Ch 9
 
@@ -54,7 +54,6 @@
   - [5.6 Definition of the Partial Autocorrelation Function](#56-definition-of-the-partial-autocorrelation-function)
 - [6. Decomposition](#6-decomposition)
   - [6.1 Additive vs. Multiplicative](#61-additive-vs-multiplicative)
-  - [6.2 How Classical Decomposition Is Computed](#62-how-classical-decomposition-is-computed)
 - [7. ARIMA Models](#7-arima-models)
   - [7.1 AR, MA, and ARIMA](#71-ar-ma-and-arima)
   - [7.2 Box-Jenkins Method](#72-box-jenkins-method)
@@ -778,33 +777,15 @@ plot(stl_result)
 
 `decompose()` estimates the trend with moving averages, while **STL** (Seasonal and Trend decomposition using Loess) estimates the components with local regression (loess) and is less sensitive to outliers. `s.window = "periodic"` assumes the seasonal component is the same every year. `stl()` performs only additive decomposition, so for a series such as AirPassengers whose seasonal amplitude is proportional to the trend, it is common to take logarithms first, as in `stl(log(AirPassengers), s.window = "periodic")`, which turns the multiplicative structure into an additive one.
 
-### 6.2 How Classical Decomposition Is Computed
-
-The classical decomposition performed by `decompose()` is computed in the following order. The multiplicative decomposition of monthly data (period $m = 12$) serves as the example.
-
-1. **Trend estimation:** The trend $\hat{T}_t$ is obtained with a centered moving average. When the period is even, the center of an average of 12 values falls between two time points, so a $2 \times 12$ moving average, which averages the 12-term averages again in pairs, is used. This average gives weight 1/24 to the values at $t - 6$ and $t + 6$ and weight 1/12 to the 11 values between them.
-2. **Detrending:** The trend is removed with $y_t / \hat{T}_t$ in a multiplicative decomposition and $y_t - \hat{T}_t$ in an additive one.
-3. **Seasonal indices:** The detrended values are averaged month by month, and the twelve indices are adjusted to average 1 (multiplicative) or sum to 0 (additive). These values are the seasonal component $\hat{S}_t$, the same every year.
-4. **Remainder:** It is $y_t / (\hat{T}_t \hat{S}_t)$ in the multiplicative case and $y_t - \hat{T}_t - \hat{S}_t$ in the additive case.
-
-```r
-dec <- decompose(AirPassengers, type = "multiplicative")
-round(dec$figure, 3)
-#>  [1] 0.910 0.884 1.007 0.976 0.981 1.113 1.227 1.220 1.060 0.922 0.801 0.899
-round(window(dec$trend, start = c(1949, 7), end = c(1949, 9)), 2)
-#>         Jul    Aug    Sep
-#> 1949 126.79 127.25 127.96
-mean(AirPassengers[1:12])
-#> [1] 126.6667
-```
-
-`dec$figure` holds the seasonal indices from January to December. The July index 1.227 means that July passenger numbers are on average 22.7% above the trend at that time, and the November index 0.801 that they are nearly 20% below it. The first trend value appears only in July 1949, because a $2 \times 12$ moving average needs six months of values on each side, so the first and last six months are `NA`. The trend of 126.79 for July 1949 is close to the simple mean of January-December 1949, 126.67, but not exactly equal to it, because the end values (January 1949 and January 1950) receive half weight.
+The computation performed by `decompose()` is called **classical decomposition**. It estimates the trend with a moving average one period long centered on each time point (six months to each side for monthly data) and removes it from the data (by division in the multiplicative case, subtraction in the additive one), then averages the detrended values of the same month over all years to obtain a seasonal component that is the same every year. What remains after the trend and the seasonal component are removed is the remainder.
 
 ![Figure 2. Multiplicative decomposition of AirPassengers](../../images/Ch11_Decomposition.png)
 
 *Figure 2. Multiplicative decomposition of AirPassengers*
 
-The four panels of Figure 2 are, from the top, the observed values, the trend, the seasonal component, and the remainder. Classical decomposition has limitations: it assumes that the seasonal component is the same every year, it cannot estimate the trend at the beginning and end of the series, and outliers affect the moving averages directly. STL decomposition (Section 6.1) relieves these limitations.
+The four panels of Figure 2 are, from the top, the observed values, the trend, the seasonal component, and the remainder.
+
+> **Note:** **Methods that replace classical decomposition.** Classical decomposition dates from the 1920s, and Hyndman and Athanasopoulos (2021) do not recommend it [1]. The moving average cannot be computed at the ends, so the trend and remainder of the first and last six months of monthly data are missing; the seasonal component cannot change between years; and a single outlier distorts the averages. STL (1990) is available as `stl()` and as `STL()` (feasts). It computes the trend at every time point with loess, so the ends are not lost [2], lets the seasonal component change over time, and can downweight outliers [1], [3]. For the same series: `plot(stl(log(AirPassengers), s.window = 13, robust = TRUE))`, where `s.window` is the number of consecutive years used for each month's seasonal component and `robust = TRUE` downweights outliers. Statistical agencies seasonally adjust monthly and quarterly data with X-11 and the ARIMA-based SEATS [1].
 
 ---
 
@@ -1353,3 +1334,5 @@ In Figure 6, the blue line is the point forecast, the dark and light bands are t
 ## References
 
 1. R. J. Hyndman and G. Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed. Melbourne, Australia: OTexts, 2021. [Online]. Available: https://otexts.com/fpp3/
+2. R. B. Cleveland, W. S. Cleveland, J. E. McRae, and I. Terpenning, "STL: A seasonal-trend decomposition procedure based on loess," *J. Off. Statist.*, vol. 6, no. 1, pp. 3-73, 1990.
+3. R Core Team, "Seasonal decomposition of time series by loess," *R Documentation*, stats package. [Online]. Available: https://stat.ethz.ch/R-manual/R-devel/library/stats/html/stl.html

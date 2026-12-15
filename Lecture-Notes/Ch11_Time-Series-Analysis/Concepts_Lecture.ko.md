@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 >
 > Forecasting: Principles and Practice, Hyndman and Athanasopoulos, Ch 9
 
@@ -54,7 +54,6 @@
   - [5.6 편자기상관 함수의 정의](#56-편자기상관-함수의-정의)
 - [6. 분해](#6-분해)
   - [6.1 가법 분해 vs. 승법 분해](#61-가법-분해-vs-승법-분해)
-  - [6.2 고전적 분해의 계산 과정](#62-고전적-분해의-계산-과정)
 - [7. ARIMA 모형](#7-arima-모형)
   - [7.1 AR, MA 및 ARIMA](#71-ar-ma-및-arima)
   - [7.2 Box-Jenkins 방법론](#72-box-jenkins-방법론)
@@ -778,33 +777,15 @@ plot(stl_result)
 
 `decompose()`는 이동 평균으로 추세를 추정하고, **STL**(Seasonal and Trend decomposition using Loess)은 국소 회귀(loess)로 성분을 추정하여 이상값에 덜 민감하다. `s.window = "periodic"`은 계절 성분이 매년 같다고 둔다. `stl()`은 가법 분해만 수행하므로, AirPassengers처럼 계절 진폭이 추세에 비례하는 계열은 `stl(log(AirPassengers), s.window = "periodic")`처럼 로그를 취해 승법 구조를 가법 구조로 바꾼 뒤 적용하는 것이 일반적이다.
 
-### 6.2 고전적 분해의 계산 과정
-
-`decompose()`가 하는 고전적 분해는 다음 순서로 계산한다. 월별 자료(주기 $m = 12$)의 승법 분해를 예로 든다.
-
-1. **추세 추정:** 중심 이동 평균으로 추세 $\hat{T}_t$를 구한다. 주기가 짝수이면 12개 값의 평균의 중심이 두 시점 사이에 놓이므로, 12개 평균을 한 번 더 2개씩 평균한 $2 \times 12$ 이동 평균을 쓴다. 이 평균은 $t - 6$과 $t + 6$의 값에 1/24, 그 사이 11개 값에 1/12의 가중치를 준다.
-2. **추세 제거:** 승법 분해에서는 $y_t / \hat{T}_t$, 가법 분해에서는 $y_t - \hat{T}_t$로 추세를 없앤다.
-3. **계절 지수:** 추세를 없앤 값을 같은 달끼리 평균하고, 열두 달의 지수가 승법에서는 평균 1, 가법에서는 합 0이 되도록 조정한다. 이 값이 해마다 같은 계절 성분 $\hat{S}_t$이다.
-4. **잔차:** 승법에서는 $y_t / (\hat{T}_t \hat{S}_t)$, 가법에서는 $y_t - \hat{T}_t - \hat{S}_t$이다.
-
-```r
-dec <- decompose(AirPassengers, type = "multiplicative")
-round(dec$figure, 3)
-#>  [1] 0.910 0.884 1.007 0.976 0.981 1.113 1.227 1.220 1.060 0.922 0.801 0.899
-round(window(dec$trend, start = c(1949, 7), end = c(1949, 9)), 2)
-#>         Jul    Aug    Sep
-#> 1949 126.79 127.25 127.96
-mean(AirPassengers[1:12])
-#> [1] 126.6667
-```
-
-`dec$figure`는 1월부터 12월까지의 계절 지수이다. 7월의 지수 1.227은 7월 승객 수가 그 무렵 추세보다 평균 22.7% 많다는 뜻이고, 11월의 0.801은 20% 가까이 적다는 뜻이다. 추세의 첫 값은 1949년 7월에야 나오는데, $2 \times 12$ 이동 평균은 앞뒤로 6개월씩 값이 있어야 계산되므로 처음과 끝 6개월은 `NA`가 된다. 1949년 7월의 추세 126.79는 1949년 1\~12월의 단순 평균 126.67과 비슷하지만, 양 끝 값(1949년 1월과 1950년 1월)에 절반의 가중치를 주므로 정확히 같지는 않다.
+`decompose()`가 하는 계산을 **고전적 분해(classical decomposition)** 라고 한다. 각 시점을 중심으로 한 주기 길이의 이동 평균(월별 자료에서는 앞뒤 6개월씩)으로 추세를 추정하여 자료에서 없애고(승법에서는 나누고 가법에서는 빼서), 추세를 없앤 값을 같은 달끼리 모든 해에 걸쳐 평균하여 해마다 같은 계절 성분을 구한다. 추세와 계절 성분을 없애고 남는 값이 잔차이다.
 
 ![그림 2. AirPassengers의 승법 분해](../../images/Ch11_Decomposition.png)
 
 *그림 2. AirPassengers의 승법 분해*
 
-그림 2의 네 패널은 위에서부터 관측값, 추세, 계절 성분, 잔차이다. 고전적 분해는 계절 성분이 매년 같다고 가정하고 처음과 끝의 추세를 추정하지 못한다는 한계가 있으며, 이상값이 이동 평균에 그대로 영향을 준다. STL 분해(6.1절)는 이 한계를 덜어 준다.
+그림 2의 네 패널은 위에서부터 관측값, 추세, 계절 성분, 잔차이다.
+
+> **참고:** **고전적 분해를 대신하는 방법.** 고전적 분해는 1920년대에 나온 방법이며, Hyndman과 Athanasopoulos(2021)는 이 방법을 권하지 않는다 [1]. 이동 평균은 계열의 양 끝에서 계산할 수 없으므로 월별 계열에서는 처음과 끝 6개월의 추세와 잔차가 비어 있고, 계절 성분은 해마다 달라질 수 없으며, 이상값 하나가 평균을 그대로 왜곡한다. STL(1990)은 `stl()`과 feasts 패키지의 `STL()`로 쓸 수 있다. loess로 추세를 모든 시점에서 계산하므로 양 끝에도 값이 있고 [2], 계절 성분이 시간에 따라 변하도록 허용하며, 이상값의 가중치를 낮출 수 있다 [1], [3]. 같은 계열에는 `plot(stl(log(AirPassengers), s.window = 13, robust = TRUE))` 한 줄로 적용하며, `s.window`는 각 달의 계절 성분을 추정하는 데 쓰는 연속된 해의 수이고 `robust = TRUE`는 이상값의 가중치를 낮추게 한다. 통계 기관은 월별과 분기별 자료의 계절 조정에 X-11과 ARIMA 모형에 기반한 SEATS를 쓴다 [1].
 
 ---
 
@@ -1353,3 +1334,5 @@ round(accuracy(fc_ap, test), 3)
 ## 참고 문헌
 
 1. R. J. Hyndman and G. Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed. Melbourne, Australia: OTexts, 2021. [Online]. Available: https://otexts.com/fpp3/
+2. R. B. Cleveland, W. S. Cleveland, J. E. McRae, and I. Terpenning, "STL: A seasonal-trend decomposition procedure based on loess," *J. Off. Statist.*, vol. 6, no. 1, pp. 3-73, 1990.
+3. R Core Team, "Seasonal decomposition of time series by loess," *R Documentation*, stats package. [Online]. Available: https://stat.ethz.ch/R-manual/R-devel/library/stats/html/stl.html
