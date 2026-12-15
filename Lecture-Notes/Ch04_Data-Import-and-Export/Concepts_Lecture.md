@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-16
 >
 > 혼자 공부하는 R 데이터 분석, 강전희와 엄동란, Ch 4
 
@@ -1001,6 +1001,8 @@ stem(mtcars$mpg)
 ```
 
 `The decimal point is at the |` means that the vertical bar is at the position of the decimal point. In this plot each stem covers an interval of 2 units, so the leaves `44` on stem 10 are two values of 10.4, and of the leaves `3702258` on stem 14, `37` are 14.3 and 14.7, while the following `02258` are the values of the next unit, 15: 15.0, 15.2, 15.2, 15.5, 15.8. Leaves are written only to the first decimal place, so lower digits are rounded. The empty leaves of stem 28 mean that no car is at least 28 and below 30. A stem-and-leaf plot is suited to data of a few dozen values or fewer.
+
+> **Note:** **Graphs used in place of the stem-and-leaf plot.** A stem-and-leaf plot writes one leaf for each value, so once the data exceed a few hundred values the rows grow too long to read. The distribution of data of that size is usually drawn with a histogram (`hist()`, or `geom_histogram()` of ggplot2 in Chapter 6) or with a density plot, which turns the histogram into a smooth curve (`plot(density(x))`, or `geom_density()` in Chapter 9). `stem()` prints straight to the console without a graph window and keeps the values visible, so it remains useful for a quick look at a small sample.
 
 ---
 
