@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-16
 
 ## Table of Contents
 
@@ -96,6 +96,8 @@
 | W14 | 12/2, 12/3 | Building Skills Through Projects (textbook Ch 7) | Global_Reg_20251202<br>Global_TSA_20251202 |
 | W15 | 12/9, 12/10 | Special topics | Agresti_LogisticRegression |
 | W16 | 12/16, 12/17 | Final exam | Final exam |
+
+`Ch14` is a supplementary unit on the foundations of statistical inference, which the course did not cover, so it corresponds to no week in the progress table above.
 
 ---
 
