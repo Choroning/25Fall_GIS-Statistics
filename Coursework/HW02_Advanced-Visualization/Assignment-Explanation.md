@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-24
+> **Last Updated:** 2026-12-17
 >
 > Modern Data Visualization with R, Kabacoff, Ch 5, 6, 7, 8
 
@@ -33,8 +33,6 @@
   - [5.1 Dot Density Maps](#51-dot-density-maps)
   - [5.2 Choropleth Maps](#52-choropleth-maps)
 - [6. Kabacoff Chapter 8: Time-dependent graphs](#6-kabacoff-chapter-8-time-dependent-graphs)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -392,70 +390,3 @@ The information is the same as in the line graph, but the area filled from 0 emp
 *Figure 24. Stream graph of the US population by age group from 1900 to 2002*
 
 The total width grows from about 76.1 million in 1900 to about 288.4 million in 2002, and the 65-and-over layer (`>64`) thickens from about 3.1 million to about 35.6 million. The positions of the layers change every year, so individual values are hard to read from an axis; the y tick labels are removed, and the graph shows the flow of the age composition rather than exact values.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Figure selection conditions | At least 5 figures from each of Kabacoff Chapters 5-8 and at least 20 in total are required, and the solution chooses 25 figures: 7, 8, 5, and 5. |
-| Bivariate graphs | Bar charts, scatterplots, line plots, density plots, boxplots, ridgeline plots, and strip plots are chosen by the combination of two variable types (categorical vs. categorical, quantitative vs. quantitative, categorical vs. quantitative). |
-| Grouping | Adding variables one at a time to color, shape, and size shows four or more variables in one scatterplot, but the graph becomes harder to read as the mappings increase. |
-| Faceting | Splitting panels with the same axes by category allows the levels and trends of groups to be compared side by side. |
-| Maps | A dot density map shows observation locations and a choropleth map shows values by region, and a choropleth map colors a region only when the region name in the data matches the name in the map exactly. |
-| Time-dependent graphs | Time series and area charts show trends, dumbbell charts and slope graphs show changes between time points, and stream graphs show the flow of composition. |
-| Report format | The console and the plot pane are captured together, and the result is one PDF file edited so that chapters and items can be told apart. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Bar width:** In the side-by-side bar chart of Section 3.1, why is the `2seater` bar wider than the other bars, and how can all bars be given the same width?
-
-   <details>
-   <summary>Answer</summary>
-
-   `2seater` has only rear-wheel-drive cars, so a single bar takes the whole slot of that class. Drawing with `geom_bar(position = position_dodge(preserve = "single"))` gives every bar the same width in all classes.
-
-   </details>
-
-2. **Density curves and counts:** In the kernel density plot of Section 3.3, there are 266 professors, about four times the 67 assistant professors. Why is the professor curve not correspondingly higher?
-
-   <details>
-   <summary>Answer</summary>
-
-   A kernel density curve is normalized so that the area under it is 1 for each group, so it does not reflect the group size. To show the difference in counts as well, use a graph whose y axis is a count, such as the histograms in Section 4.2.
-
-   </details>
-
-3. **Joining data to a map:** In the US state map of Section 5.2, why does the `United States` row of the CSV not appear on the map? How does the map change if `!is.na(Rate)` is removed from `filter()`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `left_join()` keeps only the 56 regions of the map, the left data, and drops the `United States` row of the CSV, which has no match in the map. Without `!is.na(Rate)`, the US Virgin Islands, Guam, the Northern Mariana Islands, and American Samoa, which have no value in the CSV, are drawn in the grey of `NA`, and the map extent widens to the Pacific.
-
-   </details>
-
-4. **Number of countries in the slope graph:** The slope graph of Section 6 selects 7 countries but draws only 6. Why, and how many rows do the plotted data have?
-
-   <details>
-   <summary>Answer</summary>
-
-   gapminder has no rows for Belize, so no Belize rows satisfy the condition `country %in% c(...)`. The data have 24 rows for 6 countries and 4 time points.
-
-   </details>
-
-5. **Date axis labels:** Why do the ticks made with `date_format("%b-%y")` appear as `1월-70` in a Korean environment, and how can they be shown as `Jan-70`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `%b` uses the month abbreviation of the current locale. Changing the time locale with `Sys.setlocale("LC_TIME", "C")` before drawing the graph shows the English abbreviations.
-
-   </details>

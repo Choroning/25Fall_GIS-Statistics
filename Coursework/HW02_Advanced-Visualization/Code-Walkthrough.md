@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 >
 > Modern Data Visualization with R, Kabacoff, Ch 5, 6, 7, 8
 
@@ -33,8 +33,6 @@
   - [4.2 Choropleth Maps](#42-choropleth-maps)
 - [5. Code for Kabacoff Chapter 8](#5-code-for-kabacoff-chapter-8)
 - [6. Differences from Kabacoff's Code](#6-differences-from-kabacoffs-code)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -706,69 +704,3 @@ ggplot(uspopage, aes(x = Year, y = Thousands / 1000,
 *Table 4. Differences between Kabacoff's code and the solution code*
 
 The other differences are only spacing and line breaks, the kind of quotes, comments, the placement of `library()` and `data()` calls, and the omission of some statements that printed data for checking (`head()`, `setdiff()`), and they do not affect the figures.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Script structure | Below a Doxygen-style header, 25 blocks for Kabacoff Chapters 5-8 appear in chapter order, and some blocks reuse objects and packages from earlier blocks. |
-| Running environment | The working directory must be `Solution/` to read the data in `../data/`, and running with `source()` needs `echo = TRUE` for the graphs to be drawn. ggalt, CGPfunctions, and ggstream are installed from GitHub. |
-| Assembling graphs | `geom_*()` layers, `scale_*()` scales, `labs()` labels, and `theme_*()` and `theme()` are added with `+` to `ggplot(data, aes(...))`. Aesthetics inside `aes()` are mapped to variables, and values outside it are fixed values. |
-| Reshaping data | `filter()`, `select()`, `rename()`, `mutate()`, and `recode()` select and change rows and columns, and `pivot_wider()` spreads long data into wide form. |
-| Maps | `st_as_sf()` and `st_read()` create sf objects, `mapview()` draws interactive maps, and `geom_sf()` draws static maps. A choropleth map colors a region only when the region name or key in the data matches the map. |
-| Differences from the original code | The solution corrects Kabacoff's code with `linewidth` for line widths, a named `labs()` argument, the mapping of the Korean names, and the exclusion of territories with missing values. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Mapping and fixed values:** What is the difference between `geom_point(color = "cornflowerblue")` and `ggplot(..., aes(color = rank)) + geom_point()`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The first is a fixed value outside `aes()`, so all points have the same color and no legend is created. The second maps `rank` to color, so a different color is chosen automatically for each rank, and a color legend is created.
-
-   </details>
-
-2. **Order of themes:** In Chapter 5 (6), what happens if `theme(legend.position = "none")` is added before `theme_ridges()`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `theme_ridges()` is a complete theme that overwrites all earlier theme settings, so the legend reappears. Individual settings must be added after the complete theme.
-
-   </details>
-
-3. **source() and graphs:** Why does running only `source("HW_AdvancedVisualization.R")` in the console draw no graphs at all, and how can this be fixed?
-
-   <details>
-   <summary>Answer</summary>
-
-   A ggplot object is drawn when it is printed (`print()`), but by default `source()` does not print the values of top-level expressions. Passing `source(..., echo = TRUE)` or `print.eval = TRUE` prints the value of each expression, and the graphs are drawn.
-
-   </details>
-
-4. **Column names in wide form:** In Chapter 8 (2), how would `aes()` have to be written if `names()` had not renamed the columns after `pivot_wider()`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The column names `1952` and `2007` start with digits, so they must be wrapped in backticks, as in `` aes(y = country, x = `1952`, xend = `2007`) ``. Writing `x = 1952` without backticks maps the numeric constant 1952, not the column.
-
-   </details>
-
-5. **Scale replacement message:** Why does Chapter 7 (4) print the message `Scale for fill is already present.`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The ggplot2 object returned by `country_choropleth()` already contains a fill scale, and `scale_fill_brewer()` adds another fill scale. ggplot2 uses only one scale per aesthetic, so the scale added later replaces the existing one.
-
-   </details>

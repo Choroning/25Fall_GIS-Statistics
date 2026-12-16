@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-17
 >
 > Modern Data Visualization with R, Kabacoff, Ch 5, 6, 7, 8
 
@@ -33,8 +33,6 @@
   - [4.2 단계구분도](#42-단계구분도)
 - [5. Kabacoff 8장의 코드](#5-kabacoff-8장의-코드)
 - [6. Kabacoff의 코드와 달라진 부분](#6-kabacoff의-코드와-달라진-부분)
-- [요약](#요약)
-- [점검 문제](#점검-문제)
 
 ---
 
@@ -706,69 +704,3 @@ ggplot(uspopage, aes(x = Year, y = Thousands / 1000,
 *표 4. Kabacoff의 코드와 풀이 코드의 차이*
 
 이 밖의 차이는 공백과 줄바꿈, 따옴표의 종류, 주석, `library()`와 `data()` 호출의 위치, 자료를 확인하던 일부 출력문(`head()`, `setdiff()`)의 생략뿐이며 그림에는 영향이 없다.
-
----
-
-<br>
-
-## 요약
-
-| 개념 | 핵심 요약 |
-|:-----|:-----|
-| 스크립트 구성 | Doxygen 스타일 헤더 아래에 Kabacoff 5\~8장의 블록 25개가 장 순서로 있으며, 일부 블록은 앞 블록의 객체와 패키지를 이어 쓴다. |
-| 실행 환경 | 작업 디렉토리를 `Solution/`으로 두어야 `../data/`의 자료를 읽으며, `source()`로 실행할 때는 `echo = TRUE`를 주어야 그래프가 그려진다. ggalt, CGPfunctions, ggstream은 GitHub에서 설치한다. |
-| 그래프 조립 | `ggplot(자료, aes(...))`에 `geom_*()` 레이어, `scale_*()` 척도, `labs()` 레이블, `theme_*()`와 `theme()`을 `+`로 더한다. `aes()` 안의 요소는 변수에 매핑되고 밖의 값은 고정값이다. |
-| 자료 가공 | `filter()`, `select()`, `rename()`, `mutate()`, `recode()`로 행과 열을 고르고 바꾸며, `pivot_wider()`로 긴 형태를 넓은 형태로 펼친다. |
-| 지도 | `st_as_sf()`와 `st_read()`로 sf 객체를 만들고, `mapview()`는 인터랙티브 지도, `geom_sf()`는 정적 지도를 그린다. 단계구분도는 자료의 지역 이름이나 키가 지도와 맞아야 칠해진다. |
-| 원래 코드와의 차이 | 풀이는 선 굵기의 `linewidth`, 이름 있는 `labs()` 인수, 남북한 이름의 대응, 결측 자치령의 제외로 Kabacoff의 코드를 고쳤다. |
-
----
-
-<br>
-
-## 점검 문제
-
-1. **매핑과 고정값:** `geom_point(color = "cornflowerblue")`와 `ggplot(..., aes(color = rank)) + geom_point()`는 무엇이 다른가?
-
-   <details>
-   <summary>정답</summary>
-
-   앞의 것은 `aes()` 밖의 고정값이어서 모든 점이 같은 색이고 범례가 생기지 않는다. 뒤의 것은 `rank`를 색에 매핑하므로 직급마다 다른 색이 자동으로 정해지고 색 범례가 생긴다.
-
-   </details>
-
-2. **테마의 순서:** 5장 (6)에서 `theme(legend.position = "none")`을 `theme_ridges()`보다 앞에 더하면 결과는 어떻게 되는가?
-
-   <details>
-   <summary>정답</summary>
-
-   `theme_ridges()`는 완전한 테마여서 앞에서 정한 테마 설정을 모두 덮어쓰므로 범례가 다시 나타난다. 개별 설정은 완전한 테마 뒤에 더해야 한다.
-
-   </details>
-
-3. **source()와 그래프:** 콘솔에서 `source("HW_AdvancedVisualization.R")`만 실행하면 그래프가 하나도 그려지지 않는 이유는 무엇이며, 어떻게 고치는가?
-
-   <details>
-   <summary>정답</summary>
-
-   ggplot 객체는 출력(`print()`)될 때 그려지는데, `source()`는 기본값으로 최상위 식의 값을 출력하지 않는다. `source(..., echo = TRUE)`나 `print.eval = TRUE`를 주면 각 식의 값이 출력되어 그래프가 그려진다.
-
-   </details>
-
-4. **넓은 형태의 열 이름:** 8장 (2)에서 `pivot_wider()` 뒤에 `names()`로 열 이름을 바꾸지 않았다면 `aes()`를 어떻게 써야 하는가?
-
-   <details>
-   <summary>정답</summary>
-
-   열 이름이 숫자로 시작하는 `1952`, `2007`이므로 `` aes(y = country, x = `1952`, xend = `2007`) ``처럼 백틱으로 감싸야 한다. 백틱 없이 `x = 1952`라고 쓰면 열이 아닌 숫자 상수 1952가 매핑된다.
-
-   </details>
-
-5. **척도 교체 메시지:** 7장 (4)에서 `Scale for fill is already present.` 메시지가 나오는 이유는 무엇인가?
-
-   <details>
-   <summary>정답</summary>
-
-   `country_choropleth()`가 돌려주는 ggplot2 객체에 이미 채우기 척도가 들어 있는데 `scale_fill_brewer()`로 채우기 척도를 하나 더 더했기 때문이다. ggplot2는 같은 미적 요소의 척도를 하나만 쓰므로 나중에 더한 척도가 기존 척도를 대신한다.
-
-   </details>
