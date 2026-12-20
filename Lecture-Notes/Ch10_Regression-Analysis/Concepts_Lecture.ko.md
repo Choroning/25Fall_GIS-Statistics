@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > An Introduction to Statistical Learning, James, Witten, Hastie, and Tibshirani, Ch 3
 
@@ -424,7 +424,7 @@ train.df <- car.df[train.index, selected.var]
 valid.df <- car.df[-train.index, selected.var]
 ```
 
-`set.seed(1)`은 난수 시드를 고정하여 같은 분할을 재현하게 하고, `sample(c(1:1000), 600)`은 행 번호 1~1000 중 600개를 비복원 추출한다. `selected.var`는 분석에 쓸 열 이름을 담은 벡터이고, `-train.index`는 훈련 세트에 뽑히지 않은 나머지 400개 행을 고른다. 두 세트는 다음과 같이 쓰인다.
+`set.seed(1)`은 난수 시드를 고정하여 같은 분할을 재현하게 하고, `sample(c(1:1000), 600)`은 행 번호 1\~1000 중 600개를 비복원 추출한다. `selected.var`는 분석에 쓸 열 이름을 담은 벡터이고, `-train.index`는 훈련 세트에 뽑히지 않은 나머지 400개 행을 고른다. 두 세트는 다음과 같이 쓰인다.
 
 ```mermaid
 flowchart LR
@@ -437,6 +437,8 @@ flowchart LR
 ```
 
 *그림 2. 훈련 세트와 검증 세트를 사용한 회귀 모형의 적합과 평가 흐름*
+
+> **보충:** **k-겹 교차 검증.** 검증 세트를 한 번만 나누는 방법에는 두 가지 약점이 있다. 검증 오차가 어떤 행이 검증 세트에 뽑혔는지에 따라 크게 달라질 수 있고, 적합에 자료의 일부만 쓰므로 검증 오차가 실제 오차를 과대 추정하기 쉽다 [1, Sec. 5.1.1]. **k-겹 교차 검증**(k-fold cross-validation)은 자료를 크기가 비슷한 $k$개의 겹(fold)으로 무작위로 나누고, 겹 하나를 검증 세트로 두고 나머지 $k - 1$개의 겹으로 모형을 적합하는 일을 겹을 바꾸어 가며 $k$번 되풀이한 뒤, $k$개의 검증 세트에서 얻은 평균 제곱 오차(MSE)를 평균한다. 흔히 $k = 5$나 $k = 10$을 쓰며, 이 평균은 한 번 나눈 검증 오차보다 분할에 따른 변동이 대개 훨씬 작다 [1, Sec. 5.1.3]. 모형의 복잡도나 6.5절 능형 회귀와 Lasso의 $\lambda$ 같은 설정을 고를 때는 후보마다 이 평균 오차를 계산해 가장 작은 것을 고른다 [1, Sec. 5.1.3, 6.2.3].
 
 ### 3.4 R에서의 적합
 
@@ -874,7 +876,7 @@ TV 광고비만 넣은 모형의 잔차를 적합값에 대해 그리면, 적합
 
 ### 5.7 Anscombe의 네 자료
 
-통계학자 Francis Anscombe는 1973년에 평균, 분산, 상관계수, 회귀식이 거의 같지만 그래프는 전혀 다른 네 자료를 만들어, 자료를 분석할 때 그래프를 그리는 것이 중요하고 이상치와 영향 관측값이 통계적 성질을 크게 바꿀 수 있음을 보였다 [1]. R의 `anscombe` 자료로 네 자료의 요약 통계를 비교한다.
+통계학자 Francis Anscombe는 1973년에 평균, 분산, 상관계수, 회귀식이 거의 같지만 그래프는 전혀 다른 네 자료를 만들어, 자료를 분석할 때 그래프를 그리는 것이 중요하고 이상치와 영향 관측값이 통계적 성질을 크게 바꿀 수 있음을 보였다 [2]. R의 `anscombe` 자료로 네 자료의 요약 통계를 비교한다.
 
 ```r
 stats <- sapply(1:4, function(i) {
@@ -1119,7 +1121,7 @@ ggplot(continentalUS, aes(geometry = geometry, fill = Rate)) +
   coord_sf()
 ```
 
-`left_join()`은 셰이프파일의 주 이름 열 `NAME`과 CSV의 `State` 열이 같은 행끼리 문해율을 붙이고, `filter()`는 본토에서 떨어진 하와이, 알래스카, 푸에르토리코와 문해율이 없는 행을 제외한다. 이 결합과 필터 과정은 9장 7.3절과 같다. 결합한 sf 객체는 데이터 프레임이므로 `lm(Rate ~ 예측 변수, data = continentalUS)`처럼 회귀 분석에도 그대로 쓸 수 있다.
+`left_join()`은 셰이프파일의 주 이름 열 `NAME`과 CSV의 `State` 열이 같은 행끼리 문해율을 붙이고, `filter()`는 본토에서 떨어진 하와이, 알래스카, 푸에르토리코와 문해율이 없는 행을 제외한다. 이 결합과 필터 과정은 9장 7.3절과 같으며, 파일 이름과 달리 `Rate`가 백분율이 아니라는 점도 9장 7.3절에서 설명했다. 결합한 sf 객체는 데이터 프레임이므로 `lm(Rate ~ 예측 변수, data = continentalUS)`처럼 회귀 분석에도 그대로 쓸 수 있다.
 
 ### 7.2 공간 데이터 개념
 
@@ -1290,4 +1292,5 @@ ggplot(continentalUS, aes(geometry = geometry, fill = Rate)) +
 
 ## 참고 문헌
 
-1. F. J. Anscombe, "Graphs in statistical analysis," *The American Statistician*, vol. 27, no. 1, pp. 17-21, 1973.
+1. G. James, D. Witten, T. Hastie, and R. Tibshirani, *An Introduction to Statistical Learning: With Applications in R*, 2nd ed. New York, NY, USA: Springer, 2021. [Online]. Available: https://www.statlearning.com/
+2. F. J. Anscombe, "Graphs in statistical analysis," *The American Statistician*, vol. 27, no. 1, pp. 17-21, 1973.

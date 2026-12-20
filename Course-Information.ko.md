@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-16
+> **최종 수정일:** 2026-12-20
 
 ## 목차
 
@@ -34,7 +34,7 @@
 - **수강 대상:** 가급적 2학년 이상
 - **선수 과목:** 추천 선수 과목과 수강 요건은 없습니다.
 - **학점:** 3학점 (주 3시간)
-- **수업 시간:** 화요일 1~2교시, 수요일 3교시
+- **수업 시간:** 화요일 1\~2교시, 수요일 3교시
 - **강의실:** 농심국제관 208호(전산실2)(화), 공공정책관 220호(수)
 - **수업 형식:** 강의, 실습, Q&A로 진행합니다. 강의는 지정된 교재를 중심으로 하며 학생의 적극적인 질의를 환영하고, 실습은 오픈 소스 소프트웨어 R의 기초부터 차근차근 진행하여 데이터를 정제, 가공, 분석하고 그래프를 만들 수 있도록 설계했습니다. [6절](#6-참고-자료)의 지정 도서 세 권은 수업 시간에 발췌하여 함께 다룹니다.
 
@@ -51,7 +51,7 @@
 | 기말고사 | 40% |
 | 참여도 | 15% |
 
-- **과제:** 보고서 과제가 2번 나왔습니다. 1차 과제는 고려대학교 도서관에서 찾은 논문이나 보고서의 데이터와 통계 분석을 요약하고 자신의 의견과 추가 조사를 덧붙이는 보고서이고, 2차 과제는 R. Kabacoff의 *Modern Data Visualization with R* 5~8장의 그림을 20개 이상 골라 R로 실행하고 정리하는 보고서이며, 해설은 [`Coursework` 색인](Coursework/README.ko.md)에 있습니다.
+- **과제:** 보고서 과제가 2번 나왔습니다. 1차 과제는 고려대학교 도서관에서 찾은 논문이나 보고서의 데이터와 통계 분석을 요약하고 자신의 의견과 추가 조사를 덧붙이는 보고서이고, 2차 과제는 R. Kabacoff의 *Modern Data Visualization with R* 5\~8장의 그림을 20개 이상 골라 R로 실행하고 정리하는 보고서이며, 해설은 [`Coursework` 색인](Coursework/README.ko.md)에 있습니다.
 - **중간고사:** 8주차에 대면으로 치렀습니다. 대부분 객관식 문항과 짧은 단답형 문항으로 구성되며 답안을 길게 쓰는 서술형 문항은 없고, 교재에서 다룬 R 프로그램에 관한 문항이 포함됩니다. 응시하지 않으면 대체할 수 없습니다.
 - **중간고사 범위:** 처음부터 `Global_Chap4_20251014` 강의자료의 직접 데이터 입력하기까지이며, `Global_Chap3_20250916`과 `Global_Chap4_20251014`는 `Global_Chap3,4_시험범위만-편집`에 남긴 부분만 해당합니다. 강의 노트로는 1\~3장, [4장](Lecture-Notes/Ch04_Data-Import-and-Export/Concepts_Lecture.ko.md)의 1절, [13장](Lecture-Notes/Ch13_Statistical-Thinking-and-Probability-Fallacies/Concepts_Lecture.ko.md)의 1절에 해당합니다.
 - **기말고사:** 16주차에 대면으로 치렀으며, 문항 형식과 미응시 처리는 중간고사와 같습니다.
@@ -97,7 +97,7 @@
 | 15주차 | 12/9, 12/10 | 특수 토픽 | Agresti_LogisticRegression |
 | 16주차 | 12/16, 12/17 | 기말고사 | 기말고사 |
 
-`Ch14`는 수업에서 다루지 않은 통계적 추론의 기초를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
+`Ch14`는 수업에서 다루지 않은 통계적 추론의 기초를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다. `Ch15`도 수업에서 다루지 않은 공간 자기상관과 공간 회귀를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
 
 ---
 
@@ -121,3 +121,4 @@
 | 참고 도서 | R. J. Hyndman and G. Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed. Melbourne, Australia: OTexts, 2021. [Online]. Available: https://otexts.com/fpp3/ |
 | 참고 도서 | J. J. Faraway, *Linear Models with R*, 3rd ed. Boca Raton, FL, USA: CRC Press, 2025. |
 | 참고 도서 | J. J. Faraway, *Extending the Linear Model with R: Generalized Linear, Mixed Effects and Nonparametric Regression Models*, 2nd ed. Boca Raton, FL, USA: CRC Press, 2016. |
+| 보충 단원 참고 자료 | E. Pebesma and R. Bivand, *Spatial Data Science: With Applications in R*. Boca Raton, FL, USA: Chapman and Hall/CRC, 2023. [Online]. Available: https://r-spatial.org/book/ `Ch15`의 바탕입니다. |

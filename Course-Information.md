@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 ## Table of Contents
 
@@ -97,7 +97,7 @@
 | W15 | 12/9, 12/10 | Special topics | Agresti_LogisticRegression |
 | W16 | 12/16, 12/17 | Final exam | Final exam |
 
-`Ch14` is a supplementary unit on the foundations of statistical inference, which the course did not cover, so it corresponds to no week in the progress table above.
+`Ch14` is a supplementary unit on the foundations of statistical inference, which the course did not cover, so it corresponds to no week in the progress table above. `Ch15` is likewise a supplementary unit on spatial autocorrelation and spatial regression, which the course did not cover, so it corresponds to no week in the progress table above.
 
 ---
 
@@ -121,3 +121,4 @@
 | Reference | R. J. Hyndman and G. Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed. Melbourne, Australia: OTexts, 2021. [Online]. Available: https://otexts.com/fpp3/ |
 | Reference | J. J. Faraway, *Linear Models with R*, 3rd ed. Boca Raton, FL, USA: CRC Press, 2025. |
 | Reference | J. J. Faraway, *Extending the Linear Model with R: Generalized Linear, Mixed Effects and Nonparametric Regression Models*, 2nd ed. Boca Raton, FL, USA: CRC Press, 2016. |
+| Supplementary-Unit Reference | E. Pebesma and R. Bivand, *Spatial Data Science: With Applications in R*. Boca Raton, FL, USA: Chapman and Hall/CRC, 2023. [Online]. Available: https://r-spatial.org/book/ The basis of `Ch15`. |

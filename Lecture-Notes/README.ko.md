@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../README.ko.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 
 ## 교재 단원
 
@@ -29,8 +29,9 @@
 
 ## 보충 단원
 
-수업에서 다루지 않은 통계적 추론의 기초를 보충한 단원으로, 10~13장에 나오는 표준 오차, 신뢰 구간, 가설 검정, p값을 처음부터 설명합니다.
+수업에서 다루지 않은 주제를 보충한 단원입니다. 14장은 10\~13장에 나오는 표준 오차, 신뢰 구간, 가설 검정, p값을 처음부터 설명하고, 15장은 9장과 10장의 지역 단위 자료에 공간 자기상관의 검정과 공간 회귀 모형을 적용합니다.
 
 | 단원 | 주제 | 문서 |
 |:-----|:-----|:-----|
 | [14장 통계적 추론의 기초](Ch14_Foundations-of-Statistical-Inference/) | 표본 분포와 중심 극한 정리, 표준 오차, 신뢰 구간과 Bootstrap, 가설 검정과 p값, 제1종 오류와 제2종 오류, 검정력, t 검정과 일원 분산 분석, 카이제곱 검정과 두 비율의 비교, 상관 검정, p값의 오용과 다중 비교 | [강의 노트](Ch14_Foundations-of-Statistical-Inference/Concepts_Lecture.ko.md) |
+| [15장 공간 자기상관과 공간 회귀](Ch15_Spatial-Autocorrelation-and-Spatial-Regression/) | 공간 자기상관과 면적 자료, R의 공간 패키지(sf, spdep, spatialreg), queen과 rook 인접 이웃, 공간 가중치 행렬과 공간 시차, 이웃이 없는 지역과 k 최근접 이웃, 전역 Moran's I의 정규 근사 검정과 순열 검정, Moran 산점도, 국지적 Moran's I(LISA)와 FDR 보정, 회귀 잔차의 공간 자기상관, Rao score 검정, 공간 시차 모형과 공간 오차 모형, 직접 효과와 간접 효과 | [강의 노트](Ch15_Spatial-Autocorrelation-and-Spatial-Regression/Concepts_Lecture.ko.md) |

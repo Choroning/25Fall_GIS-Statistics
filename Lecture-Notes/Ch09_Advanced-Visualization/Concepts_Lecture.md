@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > Modern Data Visualization with R, Kabacoff, Ch 5, 6, 7, 8
 
@@ -75,6 +75,7 @@
 - [Concept Applications](#concept-applications)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
+- [References](#references)
 
 ---
 
@@ -642,7 +643,7 @@ mapview(mymap)
 
 ### 7.2 Choropleth Maps by Country
 
-`country_choropleth()` takes data with two columns, `region` and `value`, and colors each country. `rename()` therefore renames `country` to `region` and `lifeExp` to `value`, and `tolower()` converts the country names to lowercase to match the package's region name format. `num_colors = 9` divides the values into 9 classes for coloring, and `scale_fill_brewer(palette = "YlOrRd")` uses a color scheme running from yellow to red.
+`country_choropleth()` takes data with a column of region names and a column of values and colors each country. The names of the two columns are set with the `geoid.name` and `value.name` arguments [1], whose defaults are `"region"` and `"value"`, so the code below uses `rename()` to rename `country` to `region` and `lifeExp` to `value` to match the defaults, and `tolower()` converts the country names to lowercase to match the package's region name format. `num_colors = 9` divides the values into 9 classes for coloring, and `scale_fill_brewer(palette = "YlOrRd")` uses a color scheme running from yellow to red.
 
 ```r
 library(choroplethr)
@@ -660,26 +661,28 @@ country_choropleth(plotdata, num_colors = 9) +
        fill = "Years")
 ```
 
-> **Note:** **Matching country names.** Countries whose gapminder names differ from choroplethr's region names, such as `"united states"` and `"korea, rep."`, find no match, remain blank on the map, and are listed in the console. The code below is a corrected version that adds a step matching the names with `recode()`; the `country_choropleth()` call that follows is the same as above. Small countries without a region on the map, such as Bahrain and Singapore, stay uncolored even after their names are matched.
+> **Note:** **Matching country names.** Countries whose gapminder names differ from choroplethr's region names, such as `"united states"` and `"korea, rep."`, find no match, remain blank on the map, and are listed in the console. The region names that can be used are in the `name.lower` column of the `country.regions` data in choroplethr. The code below is a corrected version that adds a step matching the names with `recode()`; the `country_choropleth()` call that follows is the same as above. Small countries without a region on the map, such as Bahrain and Singapore, stay uncolored even after their names are matched.
 
 ```r
-data(country.map, package = "choroplethrMaps")   # for checking region names
+data(country.regions, package = "choroplethr")   # region names
 
 plotdata <- gapminder %>%
   filter(year == 2007) %>%
   rename(region = country, value = lifeExp) %>%
   mutate(region = tolower(region)) %>%
-  mutate(region =
-           recode(region,
-                  "united states"    = "united states of america",
-                  "congo, dem. rep." = "democratic republic of the congo",
-                  "congo, rep."      = "republic of congo",
-                  "korea, dem. rep." = "north korea",
-                  "korea, rep."      = "south korea",
-                  "tanzania"         = "united republic of tanzania",
-                  "serbia"           = "republic of serbia",
-                  "slovak republic"  = "slovakia",
-                  "yemen, rep."      = "yemen"))
+  mutate(region = recode(region,
+    "united states"    = "united states of america",
+    "congo, dem. rep." = "democratic republic of the congo",
+    "congo, rep."      = "republic of the congo",
+    "cote d'ivoire"    = "ivory coast",
+    "czech republic"   = "czechia",
+    "korea, dem. rep." = "north korea",
+    "korea, rep."      = "south korea",
+    "swaziland"        = "eswatini",
+    "tanzania"         = "united republic of tanzania",
+    "serbia"           = "republic of serbia",
+    "slovak republic"  = "slovakia",
+    "yemen, rep."      = "yemen"))
 ```
 
 ### 7.3 US State Choropleth with Shapefiles
@@ -703,7 +706,7 @@ ggplot(continentalUS, aes(geometry = geometry, fill = Rate)) +
   coord_sf()
 ```
 
-`left_join()` uses the map's state name column `NAME` and the CSV's `State` column as the key to attach the `Rate` column, and because the left data is an sf object, the result is also an sf object. `filter()` removes Hawaii, Alaska, and Puerto Rico, which lie apart from the mainland, and the regions without `Rate`, leaving 49 regions: the 48 contiguous states and Washington, D.C. `geom_sf()` draws the geometry stored in the `geometry` column of each row, and `fill = Rate` colors it by value.
+`left_join()` uses the map's state name column `NAME` and the CSV's `State` column as the key to attach the `Rate` column, and because the left data is an sf object, the result is also an sf object. `filter()` removes Hawaii, Alaska, and Puerto Rico, which lie apart from the mainland, and the regions without `Rate`, leaving 49 regions: the 48 contiguous states and Washington, D.C. `geom_sf()` draws the geometry stored in the `geometry` column of each row, and `fill = Rate` colors it by value. Although the file name says literacy rates, `Rate` takes values between 201 and 225 and is not a percentage. The CSV matches the state table of World Population Review value for value in every row, and that table describes these values as the 2024 average reading scores of fourth-grade public school students in the United States [5]. The literacy maps of this chapter are therefore read as relative comparisons of reading scores between the states.
 
 ```mermaid
 flowchart LR
@@ -758,7 +761,7 @@ setdiff(USMap$NAME, litRates$State)
 #> [5] "American Samoa"
 ```
 
-The only name found only in the CSV is the national value `United States`, and the names found only in the map are the five territories including Puerto Rico. All state names are spelled the same, so no names need fixing, and this result shows why 49 regions remain in Self-Check Question 5 of this chapter. `quiet = TRUE` stops `st_read()` from printing file information.
+The only name found only in the CSV is the national row `United States` (its value, 214.16, equals the simple mean of the 51 regional values), and the names found only in the map are the five territories including Puerto Rico. All state names are spelled the same, so no names need fixing, and this result shows why 49 regions remain in Self-Check Question 5 of this chapter. `quiet = TRUE` stops `st_read()` from printing file information.
 
 Now the same values are divided into classes in two ways to see the difference described in Section 7.5.
 
@@ -813,10 +816,9 @@ ggplot(economics, aes(x = date, y = psavert)) +
 
 ### 8.2 Dumbbell Charts
 
-`pivot_wider()` converts long-format data, with one row per country and year, into wide format with the years spread into columns. The columns are renamed to `y1952` and `y2007` so that `aes()` can use them without backticks, since the original names start with a digit. `geom_dumbbell()` connects `x` to `xend` with a line to compare the values at the two time points.
+`pivot_wider()` converts long-format data, with one row per country and year, into wide format with the years spread into columns. The columns are renamed to `y1952` and `y2007` so that `aes()` can use them without backticks, since the original names start with a digit. A dumbbell chart marks the values of each group at two time points with points and connects the two points with a segment for comparison. The dedicated function for this plot, `geom_dumbbell()` of the `ggalt` package, connects `x` to `xend` with a line to compare the values at the two time points, but `ggalt` was archived on CRAN on 2025-08-02 and cannot be installed with `install.packages()` [2]. The code below therefore draws the same plot with ggplot2 alone. `geom_segment()` draws a segment at the height of the same country (`yend = country`) from the 1952 value (`x`) to the 2007 value (`xend`), and two `geom_point()` layers place points at both ends.
 
 ```r
-library(ggalt)
 library(tidyr)
 
 plotdata_long <- filter(gapminder,
@@ -827,57 +829,90 @@ plotdata_wide <- pivot_wider(plotdata_long,
   names_from = year, values_from = lifeExp)
 names(plotdata_wide) <- c("country", "y1952", "y2007")
 
-ggplot(plotdata_wide, aes(y = country, x = y1952, xend = y2007)) +
-  geom_dumbbell()
+ggplot(plotdata_wide, aes(y = country)) +
+  geom_segment(aes(x = y1952, xend = y2007, yend = country),
+               color = "grey70") +
+  geom_point(aes(x = y1952)) +
+  geom_point(aes(x = y2007))
 ```
 
 ### 8.3 Slope Graphs
 
-`newggslopegraph()` takes the data, the time column, the value column, and the group column in that order, places the values vertically at each time point, and connects them with a line per group. `year` is converted to a factor to treat the time points as categories, and `lifeExp` is rounded so that the values shown on the plot are integers.
+A slope graph places the values vertically at each time point and connects them with a line per group, showing the change and the ranking across three or four time points together. The dedicated function for this plot, `newggslopegraph()` of the `CGPfunctions` package, takes the data, the time column, the value column, and the group column in that order to draw the plot, but `CGPfunctions` was archived on CRAN on 2025-11-07 [3]. The code below draws the same plot with ggplot2. `year` is converted to a factor to treat the time points as categories, and `lifeExp` is rounded so that the values shown on the plot are integers. `gapminder` has no Belize, so six countries are drawn.
 
 ```r
-library(CGPfunctions)
-
 df <- gapminder %>%
   filter(year %in% c(1992, 1997, 2002, 2007) &
          country %in% c("Panama", "Costa Rica", "Nicaragua",
-                         "Honduras", "El Salvador", "Guatemala", "Belize")) %>%
+                        "Honduras", "El Salvador", "Guatemala",
+                        "Belize")) %>%
   mutate(year = factor(year), lifeExp = round(lifeExp))
 
-newggslopegraph(df, year, lifeExp, country) +
+ggplot(df, aes(x = year, y = lifeExp, group = country)) +
+  geom_line(color = "grey60") +
+  geom_point() +
+  geom_text(data = filter(df, year == "1992"),
+            aes(label = paste(country, lifeExp)),
+            hjust = 1.1, size = 3) +
+  geom_text(data = filter(df, year == "2007"),
+            aes(label = paste(lifeExp, country)),
+            hjust = -0.1, size = 3) +
   labs(title = "Life Expectancy by Country",
        subtitle = "Central America",
-       caption = "source: gapminder")
+       caption = "source: gapminder") +
+  theme_minimal()
 ```
+
+`group = country` connects the points of the same country with a line. The two `geom_text()` layers keep only the rows of the first and last time points and write the country name and value, and the horizontal justification `hjust` places the text to the left of the point when it is 1.1 and to the right when it is -0.1. Countries with the same value, such as Nicaragua and Honduras in 1992 (66 years), have overlapping labels.
 
 ### 8.4 Area Charts and Stream Graphs
 
-`geom_area()` fills the area under the line to show magnitude as area. A stream graph stacks the areas of several groups above and below a central axis so that they look like a flowing stream. `uspopage` holds the US population by age group from 1900 to 2002 in thousands, and `Thousands/1000` converts it to millions. `fct_rev()` reverses the order of the age groups, which changes the stacking order and the legend order.
+`geom_area()` fills the area under the line to show magnitude as area. When several groups are separated with `fill`, `geom_area()` stacks the areas of the groups from the bottom up and draws a stacked area chart. A stream graph stacks the areas of several groups above and below a central axis so that they look like a flowing stream. `uspopage` holds the US population by age group from 1900 to 2002 in thousands, and `Thousands/1000` converts it to millions. `fct_rev()` reverses the order of the age groups, which changes the stacking order and the legend order. The dedicated function for stream graphs, `geom_stream()` of the `ggstream` package, was archived on CRAN on 2025-11-07 [4], so the code below computes the upper and lower boundaries of the areas directly and draws them with `geom_ribbon()`.
 
 ```r
 # Area chart
 ggplot(economics, aes(x = date, y = psavert)) +
   geom_area(fill = "lightblue", color = "black") +
-  labs(title = "Personal Savings Rate", x = "Date", y = "Personal Savings Rate")
+  labs(title = "Personal Savings Rate", x = "Date",
+       y = "Personal Savings Rate")
 
-# Stream graph
-library(ggstream)
+# Stacked area chart
 data(uspopage, package = "gcookbook")
 
 ggplot(uspopage, aes(x = Year, y = Thousands/1000,
                      fill = forcats::fct_rev(AgeGroup))) +
-  geom_stream() +
+  geom_area() +
+  labs(title = "US Population by age", subtitle = "1900 to 2002",
+       x = "Year", y = "Millions", fill = "Age Group") +
+  scale_fill_brewer(palette = "Set2") +
+  theme_minimal()
+
+# Stream graph
+stream <- uspopage %>%
+  mutate(Millions = Thousands/1000,
+         AgeGroup = forcats::fct_rev(AgeGroup)) %>%
+  arrange(Year, AgeGroup) %>%
+  group_by(Year) %>%
+  mutate(top = sum(Millions)/2 - cumsum(lag(Millions, default = 0)),
+         bottom = top - Millions) %>%
+  ungroup()
+
+ggplot(stream, aes(x = Year, ymin = bottom, ymax = top,
+                   fill = AgeGroup)) +
+  geom_ribbon() +
   labs(title = "US Population by age", subtitle = "1900 to 2002",
        x = "Year", y = "", fill = "Age Group") +
   scale_fill_brewer(palette = "Set2") +
   theme_minimal()
 ```
 
+For each year (`group_by(Year)`), the stream graph code starts at half the total population, `sum(Millions)/2`, and goes down by the population of each age group in turn from the first age group of the legend, setting the upper boundary `top` and the lower boundary `bottom` of each area. `lag(Millions, default = 0)` shifts the populations back by one place, so its cumulative sum is the population of the preceding age groups. The top area ends at half the total and the bottom area ends half the total below zero, so in every year the whole set of areas is symmetric about 0.
+
 ### 8.5 Interpreting Stacked Area Charts and Stream Graphs
 
 A stacked area chart stacks the values of several groups, showing the change of the total over time together with the contribution of each group. It is most useful when both the change of the groups and the change of the total are of interest. However, only the bottom group has a flat baseline, and each group above it sits on a baseline that inherits the fluctuations of the groups below, so their heights are hard to read accurately. It is therefore best to place the most important group at the bottom. Reversing the order of the age groups with `fct_rev()` in Section 8.4 was also done to set the stacking order. When the values are large, convert them to an easily read unit, as with `Thousands/1000` (millions of people), and keep scientific notation out of the axis ticks.
 
-A stream graph spreads the areas above and below a central line, so the values on the y-axis are hard to interpret. Its y-axis ticks are therefore usually hidden, and it is used to compare the relative thickness of the groups at the same time point. `geom_stream(type = "proportional")` scales the total to 1 at each time point and shows the change in the groups' proportions, the counterpart of the segmented bar chart of Section 1.2.
+A stream graph spreads the areas above and below a central line, so the values on the y-axis are hard to interpret. Its y-axis ticks are therefore usually hidden, and it is used to compare the relative thickness of the groups at the same time point. `geom_area(position = "fill")` scales the total to 1 at each time point and shows the change in the groups' proportions, the counterpart of the segmented bar chart of Section 1.2.
 
 ### 8.6 Choosing a Time Plot
 
@@ -893,7 +928,7 @@ A plot showing change over time is chosen according to the number of time points
 
 *Table 4. Choosing a plot to show change over time*
 
-A dumbbell chart shows the pattern much better when the groups are sorted by the change or by the later value (`reorder()`) and the points of the two time points are colored differently. The time variable of a slope graph must be a factor.
+A dumbbell chart shows the pattern much better when the groups are sorted by the change or by the later value (`reorder()`) and the points of the two time points are colored differently. A slope graph converts the time variable to a factor so that the values of each time point sit in one vertical column.
 
 ### 8.7 Example: A Sorted and Colored Dumbbell Chart
 
@@ -922,7 +957,27 @@ tail(plotdata_wide, 2)
 #> 2 Paraguay       62.6  71.8  9.10
 ```
 
-The backticks in `rename()` refer to column names that start with digits, and `arrange(desc(gain))` sorts by gain in decreasing order. The country whose life expectancy grew most in 1952-2007 is Nicaragua (30.6 years), and those that grew least are Paraguay (9.1 years) and the United States (9.8 years). In the plot, `aes(y = reorder(country, y1952))` sorts the countries by their 1952 values, and `colour_x` and `colour_xend` of `geom_dumbbell()` give the points of the two time points different colors.
+The backticks in `rename()` refer to column names that start with digits, and `arrange(desc(gain))` sorts by gain in decreasing order. The country whose life expectancy grew most in 1952-2007 is Nicaragua (30.6 years), and those that grew least are Paraguay (9.1 years) and the United States (9.8 years). Figure 9 is the result of running the following code on these data.
+
+```r
+plotdata_wide <- mutate(plotdata_wide,
+  country = reorder(country, y1952))
+
+ggplot(plotdata_wide, aes(y = country)) +
+  geom_segment(aes(x = y1952, xend = y2007, yend = country),
+               color = "grey80", linewidth = 1.2) +
+  geom_point(aes(x = y1952, color = "1952"), size = 2.5) +
+  geom_point(aes(x = y2007, color = "2007"), size = 2.5) +
+  scale_color_manual(values = c("1952" = "#EB6834",
+                                "2007" = "#2A78D6")) +
+  labs(title = "Life expectancy in the Americas, 1952 and 2007",
+       x = "Life expectancy (years)", y = NULL, color = NULL) +
+  theme_minimal() +
+  theme(legend.position = "top",
+        plot.title = element_text(face = "bold"))
+```
+
+`reorder(country, y1952)` changes the levels of the country factor to the order of the 1952 values, so the countries are placed from bottom to top starting with the lowest 1952 life expectancy. Writing a fixed string such as `color = "1952"` inside `aes()` of the two `geom_point()` layers makes that string a legend entry, as seen in Section 5.5, and `scale_color_manual()` sets the color of each entry.
 
 ![Figure 9. Dumbbell chart sorted by 1952 life expectancy with the two time points distinguished by color](../../images/Ch09_Sorted-Dumbbell-Chart.png)
 
@@ -1086,3 +1141,15 @@ A plot is chosen by the kinds and number of variables to be shown. The plots of 
    A choropleth map shows spatial patterns in which neighboring states have similar values, but large states draw attention and exact rankings are hard to read from fine differences in color. A Cleveland dot chart sorted by value shows rankings and differences precisely, but geographic information such as which states are neighbors disappears. Choose according to the purpose, or present both plots together.
 
    </details>
+
+---
+
+<br>
+
+## References
+
+1. CRAN, "choroplethr news." [Online]. Available: https://cran.r-project.org/web/packages/choroplethr/news/news.html
+2. CRAN, "Package ggalt." [Online]. Available: https://CRAN.R-project.org/package=ggalt
+3. CRAN, "Package CGPfunctions." [Online]. Available: https://CRAN.R-project.org/package=CGPfunctions
+4. CRAN, "Package ggstream." [Online]. Available: https://CRAN.R-project.org/package=ggstream
+5. World Population Review, "U.S. literacy rates by state." [Online]. Available: https://worldpopulationreview.com/state-rankings/us-literacy-rates-by-state

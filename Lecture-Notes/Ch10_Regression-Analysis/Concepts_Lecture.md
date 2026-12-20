@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > An Introduction to Statistical Learning, James, Witten, Hastie, and Tibshirani, Ch 3
 
@@ -437,6 +437,8 @@ flowchart LR
 ```
 
 *Figure 2. Fitting and evaluating a regression model with training and validation sets*
+
+> **Supplement:** **k-Fold Cross-Validation.** Splitting off a validation set only once has two weaknesses. The validation error can vary greatly depending on which rows happen to fall into the validation set, and because only part of the data is used for fitting, the validation error tends to overestimate the actual error [1, Sec. 5.1.1]. **k-fold cross-validation** randomly divides the data into $k$ folds of similar size, fits the model on the remaining $k - 1$ folds while holding out one fold as the validation set, repeats this $k$ times with a different fold held out each time, and averages the $k$ mean squared errors (MSE) obtained on the validation folds. $k = 5$ or $k = 10$ is commonly used, and this average typically varies much less with the split than a validation error from a single split [1, Sec. 5.1.3]. To choose a setting such as the complexity of the model or the $\lambda$ of the ridge regression and Lasso in Section 6.5, this average error is computed for each candidate and the smallest one is chosen [1, Sec. 5.1.3, 6.2.3].
 
 ### 3.4 Fitting in R
 
@@ -874,7 +876,7 @@ In the residuals vs fitted plot at the top left, the residuals trace a U shape. 
 
 ### 5.7 Anscombe's Quartet
 
-In 1973, the statistician Francis Anscombe constructed four data sets with almost identical means, variances, correlations, and regression equations but completely different plots, showing that plotting data is essential in analysis and that outliers and influential observations can change statistical properties substantially [1]. The `anscombe` data in R compare the summary statistics of the four data sets.
+In 1973, the statistician Francis Anscombe constructed four data sets with almost identical means, variances, correlations, and regression equations but completely different plots, showing that plotting data is essential in analysis and that outliers and influential observations can change statistical properties substantially [2]. The `anscombe` data in R compare the summary statistics of the four data sets.
 
 ```r
 stats <- sapply(1:4, function(i) {
@@ -1119,7 +1121,7 @@ ggplot(continentalUS, aes(geometry = geometry, fill = Rate)) +
   coord_sf()
 ```
 
-`left_join()` attaches the literacy rate to each row whose state name column `NAME` in the shapefile matches the `State` column of the CSV, and `filter()` removes Hawaii, Alaska, and Puerto Rico, which lie apart from the mainland, along with rows without a literacy rate. This join and filter are the same as in Chapter 9, Section 7.3. The joined sf object is a data frame, so it can be used directly for regression, as in `lm(Rate ~ predictor, data = continentalUS)`.
+`left_join()` attaches the literacy rate to each row whose state name column `NAME` in the shapefile matches the `State` column of the CSV, and `filter()` removes Hawaii, Alaska, and Puerto Rico, which lie apart from the mainland, along with rows without a literacy rate. This join and filter are the same as in Chapter 9, Section 7.3, which also explains that, despite the file name, `Rate` is not a percentage. The joined sf object is a data frame, so it can be used directly for regression, as in `lm(Rate ~ predictor, data = continentalUS)`.
 
 ### 7.2 Spatial Data Concepts
 
@@ -1290,4 +1292,5 @@ It must also be noted that a regression coefficient from region-level data descr
 
 ## References
 
-1. F. J. Anscombe, "Graphs in statistical analysis," *The American Statistician*, vol. 27, no. 1, pp. 17-21, 1973.
+1. G. James, D. Witten, T. Hastie, and R. Tibshirani, *An Introduction to Statistical Learning: With Applications in R*, 2nd ed. New York, NY, USA: Springer, 2021. [Online]. Available: https://www.statlearning.com/
+2. F. J. Anscombe, "Graphs in statistical analysis," *The American Statistician*, vol. 27, no. 1, pp. 17-21, 1973.

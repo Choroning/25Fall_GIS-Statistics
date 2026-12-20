@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Interpret numerical data on the basis of facts by distinguishing averages from distributions, totals from rates, and straight lines from curves
@@ -116,7 +116,7 @@ The habit of assuming that a past trend will continue along a straight line is t
 
 Doubling looks slow at first but grows very fast. If infections grow not along a straight line, 1, 2, 3, 4, 5, but by doubling, 1, 2, 4, 8, 16, the size after the same period is incomparably larger than along the line. Placing one grain of rice on the first square of a chessboard, two on the second, four on the third, and so on, doubling each time, puts $1 + 2 + 4 + \cdots + 2^{63} = 2^{64} - 1 = 18{,}446{,}744{,}073{,}709{,}551{,}615$ grains on all 64 squares. This value comes from the formula for the sum of a geometric series, $\sum_{k=0}^{n-1} 2^k = 2^n - 1$.
 
-Conversely, a quantity that seems bound to keep growing may in fact curve and flatten. The world population passed 1 billion in 1800, grew quickly to about 7.6 billion in 2017, but the population experts of the United Nations expect the growth, which has already begun to slow, to flatten at about 11 billion in 2100. The number of births per woman falls along a slide, so the number of children hardly increases. Parents in extreme poverty, where child mortality is high, have the most children, so saving poor children works not to increase the population but rather to stop its growth. Forecasting trends with models instead of simply extending them, as in the time series analysis of Chapter 11, rests on the same reasoning.
+Conversely, a quantity that seems bound to keep growing may in fact curve and flatten. The world population passed 1 billion in 1800, grew quickly to about 7.6 billion in 2017, but the population experts of the United Nations judge that the growth has already begun to slow. The United Nations projection that Rosling cited had the population flattening at about 11 billion in 2100, and the 2024 projection of the United Nations is lower, with the world population peaking at about 10.3 billion in the mid-2080s and then declining gradually to about 10.2 billion in 2100 [1]. The number of births per woman falls along a slide, so the number of children hardly increases. Parents in extreme poverty, where child mortality is high, have the most children, so saving poor children works not to increase the population but rather to stop its growth. Forecasting trends with models instead of simply extending them, as in the time series analysis of Chapter 11, rests on the same reasoning.
 
 ### 1.5 Risk and Exposure
 
@@ -360,7 +360,7 @@ The paradox looks strange, but mathematically it is merely a property of weighte
 
 ### 4.2 UC Berkeley Graduate Admissions Data
 
-In 1973 the University of California, Berkeley (UC Berkeley) was criticized for disadvantaging women in graduate admissions. That year, 3,738 of the 8,442 men who applied to graduate school were admitted, an admission rate of 44%, while only 1,494 of the 4,321 women were admitted, an admission rate of 35% [1].
+In 1973 the University of California, Berkeley (UC Berkeley) was criticized for disadvantaging women in graduate admissions. That year, 3,738 of the 8,442 men who applied to graduate school were admitted, an admission rate of 44%, while only 1,494 of the 4,321 women were admitted, an admission rate of 35% [2].
 
 | | Applicants | Admitted | Admission Rate (%) |
 |------|------:|------:|------:|
@@ -728,4 +728,5 @@ This value was obtained from rough figures, but unlike the one in 1.1 million an
 
 ## References
 
-1. P. J. Bickel, E. A. Hammel, and J. W. O'Connell, "Sex bias in graduate admissions: Data from Berkeley," *Science*, vol. 187, no. 4175, pp. 398-404, 1975.
+1. United Nations, Department of Economic and Social Affairs, Population Division, *World Population Prospects 2024: Summary of Results*, UN DESA/POP/2024/TR/NO. 9. New York, NY, USA: United Nations, 2024. [Online]. Available: https://desapublications.un.org/publications/world-population-prospects-2024-summary-results
+2. P. J. Bickel, E. A. Hammel, and J. W. O'Connell, "Sex bias in graduate admissions: Data from Berkeley," *Science*, vol. 187, no. 4175, pp. 398-404, 1975.

@@ -22,7 +22,7 @@ This repository archives lecture notes and coursework for the Global Information
 <br><a name="about-this-repository"></a>
 ## 📝 About This Repository
 
-- `Lecture-Notes/` holds lecture notes that follow the textbook chapter numbers (`Ch01`-`Ch06`); the topics taught with lecture slides and assignment materials outside the textbook are in lecture units beyond the textbook (`Ch09`-`Ch13`), and the foundations of statistical inference, which the course did not cover, are in a supplementary unit (`Ch14`).
+- `Lecture-Notes/` holds lecture notes that follow the textbook chapter numbers (`Ch01`-`Ch06`); the topics taught with lecture slides and assignment materials outside the textbook are in lecture units beyond the textbook (`Ch09`-`Ch13`), and the foundations of statistical inference and the topic of spatial autocorrelation and spatial regression, which the course did not cover, are in the supplementary units `Ch14` and `Ch15`, respectively.
 - `Coursework/` holds the chapter R lab code (`Lab##`) and the handout, explanations, and code of Report 2 (`HW02`), with sample datasets in each item's `data/`.
 - Every lecture note comes as an English (`.md`) and Korean (`.ko.md`) pair.
 - The R code files carry **Doxygen-style headers**.

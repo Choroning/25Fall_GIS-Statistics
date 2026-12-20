@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > Modern Data Visualization with R, Kabacoff, Ch 5, 6, 7, 8
 
@@ -75,6 +75,7 @@
 - [개념 적용](#개념-적용)
 - [요약](#요약)
 - [점검 문제](#점검-문제)
+- [참고 문헌](#참고-문헌)
 
 ---
 
@@ -177,7 +178,7 @@ plotdata2
 
 ### 2.1 커스터마이징된 산점도
 
-`carData` 패키지의 `Salaries`는 2008~2009학년도 미국 한 대학의 조교수, 부교수, 교수 397명의 9개월 급여 자료이다. `rank`는 직급, `discipline`은 학과 유형(A: 이론, B: 응용), `yrs.since.phd`는 박사 학위 취득 후 연수, `yrs.service`는 재직 연수, `sex`는 성별, `salary`는 급여(달러)이다.
+`carData` 패키지의 `Salaries`는 2008\~2009학년도 미국 한 대학의 조교수, 부교수, 교수 397명의 9개월 급여 자료이다. `rank`는 직급, `discipline`은 학과 유형(A: 이론, B: 응용), `yrs.since.phd`는 박사 학위 취득 후 연수, `yrs.service`는 재직 연수, `sex`는 성별, `salary`는 급여(달러)이다.
 
 ```r
 library(ggplot2)
@@ -202,7 +203,7 @@ ggplot(Salaries,
 |----------|------|------|
 | `color` | 점이나 선의 색상 | `"cornflowerblue"` |
 | `size` | 점 크기 | `2` (기본값: 1.5) |
-| `alpha` | 투명도 (0~1) | `0.8` |
+| `alpha` | 투명도 (0\~1) | `0.8` |
 | `shape` | 점 모양 | `16` (채워진 원) |
 
 *표 2. 산점도의 주요 미적 요소 매개변수*
@@ -625,7 +626,7 @@ table(Salaries$sex, Salaries$rank)
 
 ### 7.1 mapview를 활용한 인터랙티브 지도
 
-`ggmap` 패키지의 `crime`은 2010년 1~8월 미국 휴스턴의 범죄 기록 86,314건이며, 아래 코드는 그중 `offense`가 `murder`인 157건을 고른다. `st_as_sf()`는 경도(`lon`)와 위도(`lat`) 열을 점 도형으로 바꾸어 sf 객체를 만들고, `crs = 4326`은 좌표가 WGS 84 경위도 좌표계(EPSG:4326)임을 지정한다. `mapview()`는 Leaflet 기반의 인터랙티브 지도를 띄우며, 지도를 확대하고 이동하거나 점을 눌러 속성을 볼 수 있다.
+`ggmap` 패키지의 `crime`은 2010년 1\~8월 미국 휴스턴의 범죄 기록 86,314건이며, 아래 코드는 그중 `offense`가 `murder`인 157건을 고른다. `st_as_sf()`는 경도(`lon`)와 위도(`lat`) 열을 점 도형으로 바꾸어 sf 객체를 만들고, `crs = 4326`은 좌표가 WGS 84 경위도 좌표계(EPSG:4326)임을 지정한다. `mapview()`는 Leaflet 기반의 인터랙티브 지도를 띄우며, 지도를 확대하고 이동하거나 점을 눌러 속성을 볼 수 있다.
 
 ```r
 library(ggmap)
@@ -642,7 +643,7 @@ mapview(mymap)
 
 ### 7.2 국가별 단계구분도(Choropleth Map)
 
-`country_choropleth()`는 `region`과 `value` 두 열을 가진 데이터를 받아 국가마다 색을 칠한다. 그래서 `rename()`으로 `country`를 `region`으로, `lifeExp`를 `value`로 바꾸고, `tolower()`로 국가 이름을 소문자로 바꾸어 패키지의 지역 이름 형식에 맞춘다. `num_colors = 9`는 값을 9개 구간으로 나누어 칠하고, `scale_fill_brewer(palette = "YlOrRd")`는 노랑에서 빨강으로 이어지는 색 구성을 쓴다.
+`country_choropleth()`는 지역 이름 열과 값 열을 가진 데이터를 받아 국가마다 색을 칠한다. 두 열의 이름은 `geoid.name`과 `value.name` 인수로 정하고 [1] 기본값이 `"region"`과 `"value"`이므로, 아래 코드는 `rename()`으로 `country`를 `region`으로, `lifeExp`를 `value`로 바꾸어 기본값에 맞추고, `tolower()`로 국가 이름을 소문자로 바꾸어 패키지의 지역 이름 형식에 맞춘다. `num_colors = 9`는 값을 9개 구간으로 나누어 칠하고, `scale_fill_brewer(palette = "YlOrRd")`는 노랑에서 빨강으로 이어지는 색 구성을 쓴다.
 
 ```r
 library(choroplethr)
@@ -660,26 +661,28 @@ country_choropleth(plotdata, num_colors = 9) +
        fill = "Years")
 ```
 
-> **참고:** **국가 이름 맞추기.** gapminder의 국가 이름 가운데 `"united states"`, `"korea, rep."`처럼 choroplethr의 지역 이름과 표기가 다른 국가는 짝을 찾지 못해 지도에서 빈칸으로 남고, 그 목록이 콘솔에 출력된다. 아래 코드는 `recode()`로 이름을 맞추는 단계를 더한 수정 버전이며, 그 뒤의 `country_choropleth()` 호출은 위와 같다. 바레인, 싱가포르처럼 지도에 지역이 없는 작은 국가는 이름을 맞추어도 칠해지지 않는다.
+> **참고:** **국가 이름 맞추기.** gapminder의 국가 이름 가운데 `"united states"`, `"korea, rep."`처럼 choroplethr의 지역 이름과 표기가 다른 국가는 짝을 찾지 못해 지도에서 빈칸으로 남고, 그 목록이 콘솔에 출력된다. 쓸 수 있는 지역 이름은 choroplethr에 든 `country.regions` 자료의 `name.lower` 열에 있다. 아래 코드는 `recode()`로 이름을 맞추는 단계를 더한 수정 버전이며, 그 뒤의 `country_choropleth()` 호출은 위와 같다. 바레인, 싱가포르처럼 지도에 지역이 없는 작은 국가는 이름을 맞추어도 칠해지지 않는다.
 
 ```r
-data(country.map, package = "choroplethrMaps")   # for checking region names
+data(country.regions, package = "choroplethr")   # region names
 
 plotdata <- gapminder %>%
   filter(year == 2007) %>%
   rename(region = country, value = lifeExp) %>%
   mutate(region = tolower(region)) %>%
-  mutate(region =
-           recode(region,
-                  "united states"    = "united states of america",
-                  "congo, dem. rep." = "democratic republic of the congo",
-                  "congo, rep."      = "republic of congo",
-                  "korea, dem. rep." = "north korea",
-                  "korea, rep."      = "south korea",
-                  "tanzania"         = "united republic of tanzania",
-                  "serbia"           = "republic of serbia",
-                  "slovak republic"  = "slovakia",
-                  "yemen, rep."      = "yemen"))
+  mutate(region = recode(region,
+    "united states"    = "united states of america",
+    "congo, dem. rep." = "democratic republic of the congo",
+    "congo, rep."      = "republic of the congo",
+    "cote d'ivoire"    = "ivory coast",
+    "czech republic"   = "czechia",
+    "korea, dem. rep." = "north korea",
+    "korea, rep."      = "south korea",
+    "swaziland"        = "eswatini",
+    "tanzania"         = "united republic of tanzania",
+    "serbia"           = "republic of serbia",
+    "slovak republic"  = "slovakia",
+    "yemen, rep."      = "yemen"))
 ```
 
 ### 7.3 셰이프파일을 활용한 미국 주별 단계구분도
@@ -703,7 +706,7 @@ ggplot(continentalUS, aes(geometry = geometry, fill = Rate)) +
   coord_sf()
 ```
 
-`left_join()`은 지도의 주 이름 열 `NAME`과 CSV의 `State` 열을 키로 삼아 `Rate` 열을 붙이며, 왼쪽 데이터가 sf 객체이므로 결과도 sf 객체이다. `filter()`는 본토에서 떨어진 하와이, 알래스카, 푸에르토리코와 `Rate`가 없는 지역을 빼므로 본토 48개 주와 워싱턴 D.C.의 49개 지역이 남는다. `geom_sf()`는 각 행의 `geometry` 열에 담긴 도형을 그리고, `fill = Rate`는 값에 따라 색을 칠한다.
+`left_join()`은 지도의 주 이름 열 `NAME`과 CSV의 `State` 열을 키로 삼아 `Rate` 열을 붙이며, 왼쪽 데이터가 sf 객체이므로 결과도 sf 객체이다. `filter()`는 본토에서 떨어진 하와이, 알래스카, 푸에르토리코와 `Rate`가 없는 지역을 빼므로 본토 48개 주와 워싱턴 D.C.의 49개 지역이 남는다. `geom_sf()`는 각 행의 `geometry` 열에 담긴 도형을 그리고, `fill = Rate`는 값에 따라 색을 칠한다. 파일 이름에는 문해율(literacy rate)이 들어 있지만 `Rate`는 201\~225 사이의 값이어서 백분율이 아니다. 이 CSV는 World Population Review의 주별 표와 행마다 값이 같고, 그 표는 이 값을 2024년 미국 공립학교 4학년 학생의 평균 읽기 점수라고 설명한다 [5]. 따라서 이 장의 문해율 지도는 주 사이의 읽기 점수를 상대적으로 비교하는 지도로 읽는다.
 
 ```mermaid
 flowchart LR
@@ -758,7 +761,7 @@ setdiff(USMap$NAME, litRates$State)
 #> [5] "American Samoa"
 ```
 
-CSV에만 있는 이름은 전국 값인 `United States` 하나이고, 지도에만 있는 이름은 푸에르토리코를 포함한 다섯 자치령이다. 주 이름의 철자는 모두 맞으므로 이름을 고칠 필요가 없고, 이 결과가 이 장의 점검 문제 5에서 49개 지역이 남는 이유를 보여 준다. `quiet = TRUE`는 `st_read()`가 파일 정보를 출력하지 않게 한다.
+CSV에만 있는 이름은 전국 행인 `United States` 하나이고(그 값 214.16은 51개 지역 값의 단순 평균과 같다), 지도에만 있는 이름은 푸에르토리코를 포함한 다섯 자치령이다. 주 이름의 철자는 모두 맞으므로 이름을 고칠 필요가 없고, 이 결과가 이 장의 점검 문제 5에서 49개 지역이 남는 이유를 보여 준다. `quiet = TRUE`는 `st_read()`가 파일 정보를 출력하지 않게 한다.
 
 이제 같은 값을 두 가지 구간으로 나누어 7.5절의 차이를 확인한다.
 
@@ -813,10 +816,9 @@ ggplot(economics, aes(x = date, y = psavert)) +
 
 ### 8.2 dumbbell chart
 
-`pivot_wider()`는 국가와 연도마다 한 행인 긴 형식의 자료를 연도를 열로 펼친 넓은 형식으로 바꾼다. 열 이름을 `y1952`, `y2007`로 바꾸는 이유는 숫자로 시작하는 열 이름을 `aes()`에서 백틱 없이 쓰기 위해서이다. `geom_dumbbell()`은 `x`에서 `xend`까지 선으로 이어 두 시점의 값을 비교한다.
+`pivot_wider()`는 국가와 연도마다 한 행인 긴 형식의 자료를 연도를 열로 펼친 넓은 형식으로 바꾼다. 열 이름을 `y1952`, `y2007`로 바꾸는 이유는 숫자로 시작하는 열 이름을 `aes()`에서 백틱 없이 쓰기 위해서이다. dumbbell chart는 집단마다 두 시점의 값을 점으로 찍고 두 점을 선분으로 이어 비교한다. 이 그래프의 전용 함수인 `ggalt` 패키지의 `geom_dumbbell()`은 `x`에서 `xend`까지 선으로 이어 두 시점의 값을 비교하지만, `ggalt`는 2025-08-02에 CRAN에서 보관(archived)되어 `install.packages()`로 설치할 수 없다 [2]. 그래서 아래 코드는 ggplot2만으로 같은 그래프를 그린다. `geom_segment()`는 같은 국가의 높이(`yend = country`)에서 1952년 값(`x`)부터 2007년 값(`xend`)까지 선분을 긋고, 두 `geom_point()`가 양 끝에 점을 찍는다.
 
 ```r
-library(ggalt)
 library(tidyr)
 
 plotdata_long <- filter(gapminder,
@@ -827,57 +829,90 @@ plotdata_wide <- pivot_wider(plotdata_long,
   names_from = year, values_from = lifeExp)
 names(plotdata_wide) <- c("country", "y1952", "y2007")
 
-ggplot(plotdata_wide, aes(y = country, x = y1952, xend = y2007)) +
-  geom_dumbbell()
+ggplot(plotdata_wide, aes(y = country)) +
+  geom_segment(aes(x = y1952, xend = y2007, yend = country),
+               color = "grey70") +
+  geom_point(aes(x = y1952)) +
+  geom_point(aes(x = y2007))
 ```
 
 ### 8.3 기울기 그래프(Slope Graph)
 
-`newggslopegraph()`는 데이터, 시점 열, 값 열, 그룹 열을 차례로 받아 시점마다 값을 세로로 놓고 그룹별로 선을 잇는다. `year`를 팩터로 바꾸는 것은 시점을 범주로 다루기 위해서이고, `lifeExp`를 반올림하는 것은 그래프에 표시되는 값을 정수로 만들기 위해서이다.
+기울기 그래프는 시점마다 값을 세로로 놓고 그룹별로 선을 이어, 서너 시점 사이의 변화와 순위를 함께 보여 준다. 이 그래프의 전용 함수인 `CGPfunctions` 패키지의 `newggslopegraph()`는 데이터, 시점 열, 값 열, 그룹 열을 차례로 받아 그래프를 그리지만, `CGPfunctions`는 2025-11-07에 CRAN에서 보관되었다 [3]. 아래 코드는 ggplot2로 같은 그래프를 그린다. `year`를 팩터로 바꾸는 것은 시점을 범주로 다루기 위해서이고, `lifeExp`를 반올림하는 것은 그래프에 표시되는 값을 정수로 만들기 위해서이다. `gapminder`에는 벨리즈가 없으므로 그래프에는 여섯 나라가 그려진다.
 
 ```r
-library(CGPfunctions)
-
 df <- gapminder %>%
   filter(year %in% c(1992, 1997, 2002, 2007) &
          country %in% c("Panama", "Costa Rica", "Nicaragua",
-                         "Honduras", "El Salvador", "Guatemala", "Belize")) %>%
+                        "Honduras", "El Salvador", "Guatemala",
+                        "Belize")) %>%
   mutate(year = factor(year), lifeExp = round(lifeExp))
 
-newggslopegraph(df, year, lifeExp, country) +
+ggplot(df, aes(x = year, y = lifeExp, group = country)) +
+  geom_line(color = "grey60") +
+  geom_point() +
+  geom_text(data = filter(df, year == "1992"),
+            aes(label = paste(country, lifeExp)),
+            hjust = 1.1, size = 3) +
+  geom_text(data = filter(df, year == "2007"),
+            aes(label = paste(lifeExp, country)),
+            hjust = -0.1, size = 3) +
   labs(title = "Life Expectancy by Country",
        subtitle = "Central America",
-       caption = "source: gapminder")
+       caption = "source: gapminder") +
+  theme_minimal()
 ```
+
+`group = country`는 같은 나라의 점끼리 선으로 잇게 한다. 두 `geom_text()`는 첫 시점과 마지막 시점의 행만 골라 나라 이름과 값을 적으며, 글자의 가로 정렬 `hjust`가 1.1이면 점의 왼쪽에, -0.1이면 점의 오른쪽에 글자가 놓인다. 1992년의 니카라과와 온두라스(66년)처럼 값이 같은 나라는 글자가 겹친다.
 
 ### 8.4 영역 차트 및 stream graph
 
-`geom_area()`는 선 아래를 칠해 값의 크기를 면적으로 보인다. stream graph는 여러 그룹의 영역을 가운데 축을 중심으로 위아래로 쌓아 흐름처럼 보이게 한다. `uspopage`는 1900~2002년 미국 인구를 연령대별로 천 명 단위로 담은 자료이며, `Thousands/1000`은 백만 명 단위로 바꾼 값이다. `fct_rev()`는 연령대의 순서를 뒤집어 쌓는 순서와 범례 순서를 바꾼다.
+`geom_area()`는 선 아래를 칠해 값의 크기를 면적으로 보인다. 여러 그룹을 `fill`로 나누면 `geom_area()`는 그룹의 영역을 아래에서부터 쌓아 누적 영역 차트를 그린다. stream graph는 여러 그룹의 영역을 가운데 축을 중심으로 위아래로 쌓아 흐름처럼 보이게 한다. `uspopage`는 1900\~2002년 미국 인구를 연령대별로 천 명 단위로 담은 자료이며, `Thousands/1000`은 백만 명 단위로 바꾼 값이다. `fct_rev()`는 연령대의 순서를 뒤집어 쌓는 순서와 범례 순서를 바꾼다. stream graph의 전용 함수인 `ggstream` 패키지의 `geom_stream()`은 2025-11-07에 CRAN에서 보관되었으므로 [4], 아래 코드는 영역의 위아래 경계를 직접 계산해 `geom_ribbon()`으로 그린다.
 
 ```r
 # Area chart
 ggplot(economics, aes(x = date, y = psavert)) +
   geom_area(fill = "lightblue", color = "black") +
-  labs(title = "Personal Savings Rate", x = "Date", y = "Personal Savings Rate")
+  labs(title = "Personal Savings Rate", x = "Date",
+       y = "Personal Savings Rate")
 
-# Stream graph
-library(ggstream)
+# Stacked area chart
 data(uspopage, package = "gcookbook")
 
 ggplot(uspopage, aes(x = Year, y = Thousands/1000,
                      fill = forcats::fct_rev(AgeGroup))) +
-  geom_stream() +
+  geom_area() +
+  labs(title = "US Population by age", subtitle = "1900 to 2002",
+       x = "Year", y = "Millions", fill = "Age Group") +
+  scale_fill_brewer(palette = "Set2") +
+  theme_minimal()
+
+# Stream graph
+stream <- uspopage %>%
+  mutate(Millions = Thousands/1000,
+         AgeGroup = forcats::fct_rev(AgeGroup)) %>%
+  arrange(Year, AgeGroup) %>%
+  group_by(Year) %>%
+  mutate(top = sum(Millions)/2 - cumsum(lag(Millions, default = 0)),
+         bottom = top - Millions) %>%
+  ungroup()
+
+ggplot(stream, aes(x = Year, ymin = bottom, ymax = top,
+                   fill = AgeGroup)) +
+  geom_ribbon() +
   labs(title = "US Population by age", subtitle = "1900 to 2002",
        x = "Year", y = "", fill = "Age Group") +
   scale_fill_brewer(palette = "Set2") +
   theme_minimal()
 ```
 
+stream graph의 코드는 연도마다(`group_by(Year)`) 전체 인구의 절반인 `sum(Millions)/2`에서 시작해, 범례의 첫 연령대부터 차례로 그 연령대의 인구만큼 내려가며 각 영역의 위 경계 `top`과 아래 경계 `bottom`을 정한다. `lag(Millions, default = 0)`은 인구를 한 칸 뒤로 민 값이므로, 그 누적합은 바로 앞 연령대까지의 인구이다. 맨 위 영역은 전체의 절반에서, 맨 아래 영역은 전체의 절반만큼 아래에서 끝나므로, 모든 연도에서 영역 전체가 0을 중심으로 위아래 대칭이 된다.
+
 ### 8.5 누적 영역 차트와 stream graph의 해석
 
 누적 영역 차트는 여러 집단의 값을 쌓아 그려, 전체의 시간 변화와 각 집단의 기여를 함께 보여 준다. 집단의 변화와 전체의 변화를 모두 알고 싶을 때 가장 유용하다. 다만 맨 아래 집단만 기준선이 평평하고, 그 위의 집단은 아래 집단의 변동을 그대로 물려받은 기준선 위에 놓이므로 높이를 정확하게 읽기 어렵다. 그래서 가장 중요한 집단을 맨 아래에 두는 것이 좋다. 8.4절에서 `fct_rev()`로 연령대의 순서를 뒤집은 것도 쌓는 순서를 정하기 위해서이다. 값의 단위가 크면 `Thousands/1000`처럼 읽기 쉬운 단위(백만 명)로 바꾸고, 축 눈금에 과학적 표기가 나오지 않게 한다.
 
-stream graph는 영역을 가운데 선을 중심으로 위아래로 펼치므로, y축의 값 자체는 해석하기 어렵다. 그래서 y축 눈금을 보통 숨기고, 같은 시점에서 집단들의 상대적인 두께를 비교하는 용도로 쓴다. `geom_stream(type = "proportional")`은 시점마다 전체를 1로 맞추어 집단의 비율 변화를 보여 주며, 1.2절의 비율 막대 그래프에 해당한다.
+stream graph는 영역을 가운데 선을 중심으로 위아래로 펼치므로, y축의 값 자체는 해석하기 어렵다. 그래서 y축 눈금을 보통 숨기고, 같은 시점에서 집단들의 상대적인 두께를 비교하는 용도로 쓴다. `geom_area(position = "fill")`은 시점마다 전체를 1로 맞추어 집단의 비율 변화를 보여 주며, 1.2절의 비율 막대 그래프에 해당한다.
 
 ### 8.6 시간 그래프의 선택
 
@@ -893,7 +928,7 @@ stream graph는 영역을 가운데 선을 중심으로 위아래로 펼치므�
 
 *표 4. 시간 변화를 보여 주는 그래프의 선택*
 
-dumbbell chart는 집단을 변화량이나 나중 시점의 값으로 정렬하고(`reorder()`) 두 시점의 점을 다른 색으로 칠하면 패턴이 훨씬 잘 보인다. 기울기 그래프의 시점 변수는 반드시 팩터여야 한다.
+dumbbell chart는 집단을 변화량이나 나중 시점의 값으로 정렬하고(`reorder()`) 두 시점의 점을 다른 색으로 칠하면 패턴이 훨씬 잘 보인다. 기울기 그래프는 시점 변수를 팩터로 바꾸어 시점마다 하나의 세로 열에 값을 놓는다.
 
 ### 8.7 예제: 정렬하고 색을 칠한 dumbbell chart
 
@@ -922,7 +957,27 @@ tail(plotdata_wide, 2)
 #> 2 Paraguay       62.6  71.8  9.10
 ```
 
-`rename()`의 백틱은 숫자로 시작하는 열 이름을 가리키기 위한 것이며, `arrange(desc(gain))`은 증가량이 큰 순서로 정렬한다. 1952\~2007년에 기대수명이 가장 많이 늘어난 나라는 니카라과(30.6년)이고, 가장 적게 늘어난 나라는 파라과이(9.1년)와 미국(9.8년)이다. 그래프에서는 `aes(y = reorder(country, y1952))`로 1952년 값의 순서로 국가를 정렬하고, `geom_dumbbell()`의 `colour_x`와 `colour_xend`로 두 시점의 점에 다른 색을 준다.
+`rename()`의 백틱은 숫자로 시작하는 열 이름을 가리키기 위한 것이며, `arrange(desc(gain))`은 증가량이 큰 순서로 정렬한다. 1952\~2007년에 기대수명이 가장 많이 늘어난 나라는 니카라과(30.6년)이고, 가장 적게 늘어난 나라는 파라과이(9.1년)와 미국(9.8년)이다. 그림 9는 이 자료로 다음 코드를 실행한 결과이다.
+
+```r
+plotdata_wide <- mutate(plotdata_wide,
+  country = reorder(country, y1952))
+
+ggplot(plotdata_wide, aes(y = country)) +
+  geom_segment(aes(x = y1952, xend = y2007, yend = country),
+               color = "grey80", linewidth = 1.2) +
+  geom_point(aes(x = y1952, color = "1952"), size = 2.5) +
+  geom_point(aes(x = y2007, color = "2007"), size = 2.5) +
+  scale_color_manual(values = c("1952" = "#EB6834",
+                                "2007" = "#2A78D6")) +
+  labs(title = "Life expectancy in the Americas, 1952 and 2007",
+       x = "Life expectancy (years)", y = NULL, color = NULL) +
+  theme_minimal() +
+  theme(legend.position = "top",
+        plot.title = element_text(face = "bold"))
+```
+
+`reorder(country, y1952)`는 국가 팩터의 수준을 1952년 값의 순서로 바꾸므로, 1952년 기대수명이 낮은 나라부터 아래에서 위로 놓인다. 두 `geom_point()`의 `aes()` 안에 `color = "1952"`처럼 고정된 문자열을 쓰면 5.5절에서 본 대로 그 문자열이 범례의 항목이 되고, `scale_color_manual()`이 항목마다 색을 정한다.
 
 ![그림 9. 1952년 기대수명으로 정렬하고 두 시점을 색으로 구별한 dumbbell chart](../../images/Ch09_Sorted-Dumbbell-Chart.png)
 
@@ -1086,3 +1141,15 @@ tail(plotdata_wide, 2)
    단계구분도는 이웃한 주끼리 비슷한 값을 갖는 공간적 패턴을 보여 주지만, 면적이 큰 주가 시선을 끌고 색의 미세한 차이로는 정확한 순위를 읽기 어렵다. Cleveland 점 그래프는 값으로 정렬하여 순위와 차이를 정확하게 보여 주지만, 어느 주가 서로 이웃하는지 같은 지리적 정보는 사라진다. 목적에 따라 고르거나 두 그래프를 함께 제시한다.
 
    </details>
+
+---
+
+<br>
+
+## 참고 문헌
+
+1. CRAN, "choroplethr news." [Online]. Available: https://cran.r-project.org/web/packages/choroplethr/news/news.html
+2. CRAN, "Package ggalt." [Online]. Available: https://CRAN.R-project.org/package=ggalt
+3. CRAN, "Package CGPfunctions." [Online]. Available: https://CRAN.R-project.org/package=CGPfunctions
+4. CRAN, "Package ggstream." [Online]. Available: https://CRAN.R-project.org/package=ggstream
+5. World Population Review, "U.S. literacy rates by state." [Online]. Available: https://worldpopulationreview.com/state-rankings/us-literacy-rates-by-state

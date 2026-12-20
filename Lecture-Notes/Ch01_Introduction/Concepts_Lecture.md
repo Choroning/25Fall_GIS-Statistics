@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-26
+> **Last Updated:** 2026-12-20
 >
 > 혼자 공부하는 R 데이터 분석, 강전희와 엄동란, Ch 1
 
@@ -29,10 +29,9 @@
   - [2.2 RStudio IDE](#22-rstudio-ide)
   - [2.3 Basic R Console Operations](#23-basic-r-console-operations)
   - [2.4 Getting Help](#24-getting-help)
-  - [2.5 Tabs in RStudio](#25-tabs-in-rstudio)
-  - [2.6 Running Code](#26-running-code)
-  - [2.7 Reading a Help Page](#27-reading-a-help-page)
-  - [2.8 RStudio Settings and Projects](#28-rstudio-settings-and-projects)
+  - [2.5 Running Code](#25-running-code)
+  - [2.6 Reading a Help Page](#26-reading-a-help-page)
+  - [2.7 RStudio Settings and Projects](#27-rstudio-settings-and-projects)
 - [3. R as a Statistical Programming Language](#3-r-as-a-statistical-programming-language)
   - [3.1 Variable Assignment](#31-variable-assignment)
   - [3.2 Assignment Operator Details](#32-assignment-operator-details)
@@ -73,7 +72,7 @@ R was created by Ross Ihaka and Robert Gentleman at the University of Auckland, 
 - It is widely used among statisticians and data scientists for data analysis, statistical modeling, and visualization.
 - R is open-source and has a vast ecosystem of packages, with more than 25,000 packages on CRAN as of November 2026 [2].
 
-> **Definition:** **CRAN (the Comprehensive R Archive Network)** is the network of servers around the world that distributes R and its extensions.
+> **Definition:** **CRAN**, short for the Comprehensive R Archive Network, is the network of servers around the world that distributes R and its extensions.
 
 S, the root of R, is a language for statistical analysis developed at Bell Laboratories by John Chambers and colleagues [1]. S-PLUS was a widely used commercial implementation of S, and R was first introduced as a free alternative to S-PLUS. Ihaka and Gentleman experimentally built a small statistical environment with S-like syntax; in August 1993 they placed binary copies on StatLib and first announced it on the s-news mailing list. In June 1995, persuaded by Martin Mächler of ETH Zurich, they released the source code under the GNU General Public License (GPL), and since mid-1997 a core development group (R Core) of developers from several institutions has maintained the source code [3]. Because R started as a free implementation of the S language, much code written in S also runs unchanged in R.
 
@@ -179,6 +178,8 @@ RStudio is the most popular integrated development environment (IDE) for R, and 
 
 R works without RStudio, but RStudio lets you work while seeing the script, the results, the list of variables, and the graphs at a glance. RStudio is not a replacement for R but a program that calls R, so **R must be installed before RStudio.** RStudio Desktop can be downloaded from https://posit.co/download/rstudio-desktop/.
 
+Each panel consists of several tabs, whose kinds and arrangement can be changed in the settings. The Console panel also holds the Terminal tab, which opens the operating system's command line (shell), and the Jobs tab, which runs long scripts in the background apart from the console; the Environment panel holds the History tab, which shows the code that has been run, the Connections tab, which manages connections to external data sources such as databases, and the Tutorial tab, which runs interactive learning materials. In the lower-right panel, the Files tab shows folders and files, and the Plots tab shows graphs, which can be enlarged or exported as image or PDF files. The Packages tab lists the installed packages and installs or updates packages; using a package requires both installing and loading it (Section 1.5). The Help tab shows help pages (Section 2.4), and the Viewer tab shows the result of R code output as a web document such as HTML.
+
 ### 2.3 Basic R Console Operations
 
 ```r
@@ -203,31 +204,7 @@ help(data.frame) # Help for data.frame function
 
 > **Key Point:** The help page opened by `help()` shows which package a function belongs to. For example, `mean {base}` means that `mean()` is in the `base` package.
 
-### 2.5 Tabs in RStudio
-
-Each panel of RStudio consists of several tabs. Their arrangement can be changed in the settings, but their names and roles stay the same.
-
-| Tab | Role |
-|:--|:--|
-| Script | An editor that makes R programming convenient |
-| Console | Runs R functions or installs packages by typing code directly. Results and error messages of code run from the Script tab also appear here |
-| Terminal | Opens the operating system's command line (shell) inside RStudio |
-| Jobs | Runs long scripts in the background, separately from the console |
-| Environment | Shows the data and variables created |
-| History | Shows the code run in RStudio and the working process |
-| Connections | Manages connections to external data sources such as databases |
-| Tutorial | Runs interactive learning materials |
-| Files | Shows folders and files, similar to the Windows file explorer |
-| Plots | Shows the graphs produced. Graphs can be enlarged with the Zoom function and exported as image or PDF files |
-| Packages | Installs and manages packages. The list of installed packages can be checked and updated |
-| Help | Shows help pages |
-| Viewer | Shows the result of R code rendered for a web browser |
-
-*Table 2. Tabs of RStudio and their roles*
-
-As the Packages tab shows, a package is a bundle of many functions, and using a package requires both installing and loading it (Section 1.5).
-
-### 2.6 Running Code
+### 2.5 Running Code
 
 Write code in the script pane, put the cursor on the line to run, and press Ctrl + Enter on Windows or Cmd + Enter on macOS; that line is sent to the console and run. Dragging over several lines and pressing the same keys runs the selected lines in order, and Ctrl + Shift + Enter (Cmd + Shift + Enter on macOS) runs the whole script. A script is saved as a text file with the `.R` extension, and a saved script can be run as a whole with `source("file name.R")`.
 
@@ -266,7 +243,7 @@ seq(10, 300, by = 10)
 
 `seq(10, 300, by = 10)` creates 30 elements increasing by 10 from 10 to 300. Since 19 values were printed on one line, the first value 200 on the second line is the 20th element, and that line begins with `[20]`. The index depends on the screen width and is not part of the values.
 
-### 2.7 Reading a Help Page
+### 2.6 Reading a Help Page
 
 Running `help(print)` or `?print` opens a document titled `print {base}` in the Help tab. The `base` in braces is the package to which the function belongs. Every help page in R has sections in the same order, so knowing the role of each section makes it possible to grasp an unfamiliar function quickly.
 
@@ -280,7 +257,7 @@ Running `help(print)` or `?print` opens a document titled `print {base}` in the 
 | See Also | Related functions |
 | Examples | Example code that can be run right away |
 
-*Table 3. Sections of an R help page*
+*Table 2. Sections of an R help page*
 
 The Description of `print` says that `print` prints its argument and returns it invisibly, and that it is a **generic function**. A generic function is one whose actually executed method depends on the class of its argument, which is why the Usage section lists separate forms per class, such as `## S3 method for class 'factor'`. The help page of a function whose name is a symbol, such as an operator, is opened by quoting the name, as in `help("+")`.
 
@@ -302,7 +279,7 @@ apropos("^read\\.")
 
 In the result of `args(round)`, `digits = 0` means that 0 is used when the `digits` argument is omitted. Therefore `round(3.14159)` is 3, and giving `digits = 2` rounds at the second decimal place to 3.14. An argument can be passed by name as `digits = 2` or without a name in the order given in Usage, as in `round(3.14159, 2)`. The `"^read\\."` in `apropos("^read\\.")` is a regular expression matching names that start with "read.", and the result includes `read.csv()`, `read.table()`, `read.delim()`, and `read.fwf()`, which are covered in Chapter 4.
 
-### 2.8 RStudio Settings and Projects
+### 2.7 RStudio Settings and Projects
 
 RStudio settings are changed in Global Options under the Tools menu. After the first installation, it is good to check the following two settings.
 
@@ -343,7 +320,7 @@ c <- a + b   # c = 24
 | `e1axm`     | `$exam`       |
 | `e_xam`     | `ex a`        |
 
-*Table 4. Examples of valid and invalid variable names*
+*Table 3. Examples of valid and invalid variable names*
 
 A variable name should reveal what its value is. Names that carry meaning, such as `age` and `mean_income`, make code easier to read than `x1` or `temp2`. For names made of several words, joining them with underscores as in `mean_income` (snake case) is recommended in the tidyverse documentation, and one style should be used consistently within a script. Names already used for functions, such as `c`, `t`, and `mean`, can be used for variables but invite confusion and are best avoided.
 
@@ -379,7 +356,7 @@ R has several fundamental data types.
 | `factor` | Categorical data | `factor(c("A", "B"))` |
 | `complex` | Complex numbers | `3+2i` |
 
-*Table 5. Fundamental data types in R*
+*Table 4. Fundamental data types in R*
 
 ```r
 # Check types
@@ -465,7 +442,7 @@ R has four special values that represent situations ordinary values cannot expre
 | `Inf`, `-Inf` | Positive and negative infinity | `1 / 0`, `-1 / 0` | `is.infinite()` |
 | `NULL` | No value at all, an object of length 0 | Extracting an element that does not exist | `is.null()` |
 
-*Table 6. Special values in R*
+*Table 5. Special values in R*
 
 > **Definition:** A **missing value** is a value that should exist but is unknown; R represents it as `NA` (Not Available).
 
@@ -533,7 +510,7 @@ R's main operators, from highest to lowest operator precedence (Section 3.2), ar
 | 11 | `<-` | Assignment |
 | 12 | `=` | Assignment |
 
-*Table 7. Precedence of the main operators (higher rows first)*
+*Table 6. Precedence of the main operators (higher rows first)*
 
 ```r
 -2^2
@@ -560,7 +537,7 @@ Quotients and remainders of negative numbers need care. R's `%/%` does not drop 
 
 ### 3.9 Managing the Workspace
 
-Variables created while R runs are stored in the workspace (Section 2.8). The list shown in the Environment tab of RStudio is exactly this. In the console, the workspace is managed with the following functions.
+Variables created while R runs are stored in the workspace (Section 2.7). The list shown in the Environment tab of RStudio is exactly this. In the console, the workspace is managed with the following functions.
 
 ```r
 a <- 1; b <- "text"; d <- TRUE
@@ -651,7 +628,7 @@ The following statistical methods are commonly used with geographic data.
 | `choroplethr` | Choropleth map creation |
 | `tidyverse` | Collection of data science packages |
 
-*Table 8. Key R packages for GIS statistics*
+*Table 7. Key R packages for GIS statistics*
 
 ### 4.4 Spatial Data Models: Vector and Raster
 

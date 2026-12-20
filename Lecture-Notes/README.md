@@ -2,7 +2,7 @@
 
 [Repository Guide](../README.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 
 ## Textbook Units
 
@@ -29,8 +29,9 @@ These units cover topics taught with lecture slides and assignment materials out
 
 ## Supplementary Units
 
-A unit that supplements the foundations of statistical inference, which the course did not cover, explaining from the beginning the standard errors, confidence intervals, hypothesis tests, and p-values that appear in Chapters 10-13.
+Units that supplement topics the course did not cover. Chapter 14 explains from the beginning the standard errors, confidence intervals, hypothesis tests, and p-values that appear in Chapters 10-13, and Chapter 15 applies tests of spatial autocorrelation and spatial regression models to the area-level data of Chapters 9 and 10.
 
 | Unit | Topics | Documents |
 |:-----|:-----|:-----|
 | [Chapter 14 Foundations of Statistical Inference](Ch14_Foundations-of-Statistical-Inference/) | Sampling distributions and the central limit theorem, standard errors, confidence intervals and the bootstrap, hypothesis tests and p-values, type I and type II errors, power, t tests and one-way ANOVA, chi-square tests and comparing two proportions, correlation tests, misuse of p-values and multiple comparisons | [Lecture notes](Ch14_Foundations-of-Statistical-Inference/Concepts_Lecture.md) |
+| [Chapter 15 Spatial Autocorrelation and Spatial Regression](Ch15_Spatial-Autocorrelation-and-Spatial-Regression/) | Spatial autocorrelation and areal data, spatial packages in R (sf, spdep, spatialreg), queen and rook contiguity neighbors, spatial weights matrices and spatial lags, areas without neighbors and k nearest neighbors, normal approximation and permutation tests of global Moran's I, the Moran scatterplot, local Moran's I (LISA) and FDR adjustment, spatial autocorrelation of regression residuals, Rao score tests, spatial lag and spatial error models, direct and indirect impacts | [Lecture notes](Ch15_Spatial-Autocorrelation-and-Spatial-Regression/Concepts_Lecture.md) |
