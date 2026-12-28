@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Modern Data Visualization with R, Kabacoff, Ch 5, 6, 7, 8
 
@@ -130,7 +130,7 @@ source("HW_AdvancedVisualization.R", echo = TRUE)
 
 ### 2.1 범주형 변수와 범주형 변수
 
-**(1) 병렬 막대 그래프 (13\~17행).**
+**(1) 병렬 막대그래프 (13\~17행).**
 
 ```r
 # (1) Grouped Bar Chart (side-by-side)
@@ -214,7 +214,7 @@ ggplot(Salaries, aes(x = salary, fill = rank)) +
 - `geom_density()`는 커널 밀도 추정으로 분포를 곡선 아래 넓이가 1인 매끄러운 곡선으로 그린다. `fill = rank`가 직급마다 곡선을 하나씩 나누고 색을 다르게 칠한다.
 - `alpha = 0.4`는 채우기의 불투명도로, 0이면 완전히 투명하고 1이면 불투명하다. 곡선이 겹친 부분이 보이도록 낮은 값을 썼다.
 
-**(5) 병렬 상자 그림 (64\~70행).**
+**(5) 병렬 상자그림 (64\~70행).**
 
 ```r
 # (5) Side-by-Side Box Plots
@@ -226,7 +226,7 @@ ggplot(Salaries, aes(x = rank, y = salary)) +
   labs(title = "Salary distribution by rank")
 ```
 
-- x가 범주형(`rank`)이고 y가 양적(`salary`)이면 `geom_boxplot()`은 범주마다 상자 그림을 그린다. 상자는 1사분위수부터 3사분위수까지, 가운데 선은 중앙값이며, 수염은 상자에서 사분위수 범위의 1.5배 안에 있는 가장 먼 값까지 뻗고 그 밖의 값은 이상점으로 따로 찍힌다.
+- x가 범주형(`rank`)이고 y가 양적(`salary`)이면 `geom_boxplot()`은 범주마다 상자그림을 그린다. 상자는 1사분위수부터 3사분위수까지, 가운데 선은 중앙값이며, 수염은 상자에서 사분위수 범위의 1.5배 안에 있는 가장 먼 값까지 뻗고 그 밖의 값은 이상점으로 따로 찍힌다.
 
 **(6) 능선 그래프 (73\~83행).**
 
@@ -346,7 +346,7 @@ ggplot(Salaries,
 ```
 
 - `color = sex`가 `ggplot()`의 `aes()`에 있으므로 이 매핑은 모든 레이어에 적용되어, 점과 적합선이 모두 성별로 나뉜다.
-- `geom_smooth(method = "lm", formula = y ~ poly(x, 2))`는 집단마다 x의 2차 다항식으로 회귀 곡선을 적합한다. `se = FALSE`는 신뢰 구간의 띠를 그리지 않고, `linewidth = 1.5`는 곡선을 굵게 그린다.
+- `geom_smooth(method = "lm", formula = y ~ poly(x, 2))`는 집단마다 x의 2차 다항식으로 회귀 곡선을 적합한다. `se = FALSE`는 신뢰구간의 띠를 그리지 않고, `linewidth = 1.5`는 곡선을 굵게 그린다.
 - `labs(color = "Sex")`는 색 범례의 제목을, `scale_color_brewer(palette = "Set1")`은 ColorBrewer의 `Set1` 팔레트를 정한다.
 
 ### 3.2 패싯
@@ -586,7 +586,7 @@ ggplot(economics, aes(x = date, y = psavert)) +
 ```
 
 - `economics`의 `date` 열은 `Date` 클래스이므로 x축에 날짜 척도 `scale_x_date()`를 쓴다. `date_breaks = "5 years"`는 눈금을 5년 간격으로 두고, scales의 `date_format("%b-%y")`는 눈금을 월 약칭과 두 자리 연도로 표시한다. `%b`는 현재 로캘의 월 약칭을 쓰므로 한국어 로캘에서는 `1월-70`처럼 표시된다.
-- `geom_smooth()`는 방법을 주지 않으면 자료가 1,000행 미만일 때 LOESS를 쓴다. `economics`는 574행이므로 `` `geom_smooth()` using method = 'loess' and formula = 'y ~ x' `` 메시지가 출력되고, 곡선 주위에 신뢰 구간의 띠가 함께 그려진다.
+- `geom_smooth()`는 방법을 주지 않으면 자료가 1,000행 미만일 때 LOESS를 쓴다. `economics`는 574행이므로 `` `geom_smooth()` using method = 'loess' and formula = 'y ~ x' `` 메시지가 출력되고, 곡선 주위에 신뢰구간의 띠가 함께 그려진다.
 - Kabacoff의 코드는 `geom_line()`의 굵기를 `size=1`로 썼으며, 풀이는 `linewidth = 1`로 고쳤다.
 
 **(2) dumbbell chart (305\~324행).**

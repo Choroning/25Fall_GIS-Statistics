@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-12-17
+> **Last Updated:** 2026-12-29
 >
 > Modern Data Visualization with R, Kabacoff, Ch 5, 6, 7, 8
 
