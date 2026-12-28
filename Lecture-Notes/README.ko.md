@@ -22,8 +22,8 @@
 | 단원 | 주제 | 문서 |
 |:-----|:-----|:-----|
 | [9장 고급 시각화](Ch09_Advanced-Visualization/) | 그룹화, 누적, 비율 막대그래프와 레이블, 상자그림과 violin plot, 평균과 표준오차 그래프, 커널 밀도와 대역폭, 능선 그래프와 strip plot, Cleveland 점 그래프, 다변량 매핑과 패싯, mapview와 단계구분도, 단계구분도의 구간과 정규화, 시간 기반 시각화(dumbbell chart, 기울기 그래프, stream graph), 그래프의 선택과 흔한 실수 | [강의 노트](Ch09_Advanced-Visualization/Concepts_Lecture.ko.md) |
-| [10장 회귀 분석](Ch10_Regression-Analysis/) | 단순 선형 회귀와 정규방정식, 계수의 표준오차와 신뢰구간, t 검정, 예측 구간, 다중 선형 회귀와 가변수, 상호작용, 제곱합의 분해와 결정계수, F 검정, 데이터 분할과 모형 평가 지표(RMSE, MAE), 잔차 진단과 Anscombe의 네 자료, 다중공선성과 VIF, 레버리지와 Cook의 거리, AIC와 변수 선택, 지리 데이터 회귀 | [강의 노트](Ch10_Regression-Analysis/Concepts_Lecture.ko.md) |
-| [11장 시계열 분석](Ch11_Time-Series-Analysis/) | 시계열 자료의 특성, 날짜와 시간 객체, `ts` 객체, 확률 과정과 정상성, 차분과 단위근 검정, 표본 자기상관, ACF와 PACF, MA, AR, ARMA 모형의 성질, 가법 분해와 승법 분해, ARIMA와 계절 ARIMA, Box-Jenkins 절차와 Ljung-Box 검정, 예측과 예측 정확도 | [강의 노트](Ch11_Time-Series-Analysis/Concepts_Lecture.ko.md) |
+| [10장 회귀분석](Ch10_Regression-Analysis/) | 단순 선형 회귀와 정규방정식, 계수의 표준오차와 신뢰구간, t 검정, 예측 구간, 다중 선형 회귀와 가변수, 상호작용, 제곱합의 분해와 결정계수, F 검정, 데이터 분할과 모형 평가 지표(RMSE, MAE), 잔차 진단과 Anscombe의 네 자료, 다중공선성과 VIF, 레버리지와 Cook의 거리, AIC와 변수 선택, 지리 데이터 회귀 | [강의 노트](Ch10_Regression-Analysis/Concepts_Lecture.ko.md) |
+| [11장 시계열분석](Ch11_Time-Series-Analysis/) | 시계열 자료의 특성, 날짜와 시간 객체, `ts` 객체, 확률 과정과 정상성, 차분과 단위근 검정, 표본 자기상관, ACF와 PACF, MA, AR, ARMA 모형의 성질, 가법 분해와 승법 분해, ARIMA와 계절 ARIMA, Box-Jenkins 절차와 Ljung-Box 검정, 예측과 예측 정확도 | [강의 노트](Ch11_Time-Series-Analysis/Concepts_Lecture.ko.md) |
 | [12장 로지스틱 회귀](Ch12_Logistic-Regression/) | 선형 확률 모형과 일반화 선형 모형, 로지스틱 함수, 오즈와 로그 오즈, 최대 우도 추정과 IRLS, 이탈도, Wald 검정과 우도비 검정, 오즈비와 상대 위험, 사례-대조 연구, 혼동 행렬, ROC 곡선과 AUC, 임계값 선택, 다항 로지스틱 회귀 | [강의 노트](Ch12_Logistic-Regression/Concepts_Lecture.ko.md) |
 | [13장 통계적 사고와 확률의 오류](Ch13_Statistical-Thinking-and-Probability-Fallacies/) | 통계적 사고(평균과 분포, 비율과 1인당 수치, 위험과 노출), 확률의 역사와 고전적 확률, 독립 사건과 점수 문제, 조건부 확률과 Bayes 정리, 검사의 오류와 기저율, Simpson의 역설(SAT, UC 버클리 입학), 생일 문제, DNA 무작위 일치 확률과 데이터베이스 검색 | [강의 노트](Ch13_Statistical-Thinking-and-Probability-Fallacies/Concepts_Lecture.ko.md) |
 

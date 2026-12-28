@@ -1,4 +1,4 @@
-# 10장 — 회귀 분석
+# 10장 — 회귀분석
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
