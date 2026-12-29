@@ -12,7 +12,7 @@
 
 - [레포지토리 소개](#about-this-repository)
 - [강의 정보](#course-information)
-- [사전 요구사항](#prerequisites)
+- [사전 요구 사항](#prerequisites)
 - [레포지토리 구조](#repository-structure)
 - [라이선스](#license)
 
@@ -45,7 +45,7 @@
 통계학을 처음 접하는 학생을 위한 핵심교양 과목으로, R로 데이터를 요약하고 그래프를 만들며 통계 분석을 익힙니다. 교수자, 수업 일정, 평가, 수업 운영 규정, 진도는 [강의 정보 문서](Course-Information.ko.md)에 정리했습니다.
 
 <br><a name="prerequisites"></a>
-## ✅ 사전 요구사항
+## ✅ 사전 요구 사항
 
 - 통계 개념에 대한 기본적인 이해
 - R 인터프리터 설치
